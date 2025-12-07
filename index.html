@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CREATIVEX — KMS untuk Kreator Digital</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --purple-900: #311b92;
+        --purple-800: #4527a0;
+        --purple-700: #5e35b1;
+        --purple-600: #7e57c2;
+        --purple-500: #9575cd;
+        --magenta: #ec407a;
+        --cyan: #26c6da;
+        --amber: #ffb300;
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --text: #2c2c2c;
+        --text-light: #757575;
+        --divider: #eeeeee;
+        --shadow-card: 0 6px 20px rgba(94, 53, 177, 0.12);
+        --shadow-hover: 0 10px 30px rgba(94, 53, 177, 0.18);
+        --radius: 20px;
+        --radius-sm: 12px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* === SIDEBAR KIRI === */
+      .sidebar {
+        width: 260px;
+        background: linear-gradient(
+          180deg,
+          var(--purple-800),
+          var(--purple-900)
+        );
+        color: white;
+        padding: 24px 0;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        height: 100vh;
+        z-index: 100;
+        box-shadow: 4px 0 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .brand {
+        padding: 0 24px 28px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--purple-800);
+      }
+
+      .brand-text h1 {
+        font-size: 1.4em;
+        font-weight: 800;
+      }
+      .brand-text p {
+        font-size: 0.8em;
+        opacity: 0.8;
+        font-weight: 400;
+      }
+
+      .nav-menu {
+        list-style: none;
+        padding: 0 16px;
+        flex: 1;
+      }
+
+      .nav-item {
+        padding: 14px 20px;
+        margin: 6px 0;
+        border-radius: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 600;
+        transition: all 0.25s;
+      }
+
+      .nav-item:hover,
+      .nav-item.active {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(6px);
+      }
+
+      .nav-item i {
+        font-size: 1.2em;
+        width: 24px;
+        text-align: center;
+      }
+
+      .user-card {
+        padding: 20px 24px 0;
+        margin-top: auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .user-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid white;
+      }
+
+      .user-info h3 {
+        font-size: 0.95em;
+        font-weight: 700;
+      }
+      .user-info p {
+        font-size: 0.8em;
+        opacity: 0.85;
+      }
+
+      /* === MAIN LAYOUT === */
+      .main {
+        flex: 1;
+        margin-left: 260px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* === HEADER === */
+      .header {
+        height: 72px;
+        background: white;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        z-index: 90;
+      }
+
+      .search-box {
+        position: relative;
+        width: 500px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 11px 20px 11px 48px;
+        border-radius: 24px;
+        border: 1px solid var(--divider);
+        font-size: 0.95em;
+        background: #f9f9f9;
+        outline: none;
+      }
+
+      .search-box i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-light);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .action-btn {
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.25em;
+        cursor: pointer;
+        position: relative;
+        padding: 8px;
+        border-radius: 50%;
+      }
+
+      .badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: var(--magenta);
+        color: white;
+        font-size: 0.65em;
+        padding: 3px 7px;
+        border-radius: 12px;
+        font-weight: 700;
+      }
+
+      /* === CONTENT === */
+      .content {
+        padding: 32px;
+        flex: 1;
+      }
+
+      .dashboard-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 32px;
+      }
+
+      @media (max-width: 1200px) {
+        .dashboard-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: var(--shadow-card);
+        transition: all 0.3s;
+        margin-bottom: 28px;
+      }
+
+      .card:hover {
+        box-shadow: var(--shadow-hover);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .card-title {
+        font-size: 1.35em;
+        font-weight: 800;
+        color: var(--purple-800);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .link {
+        color: var(--magenta);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .link:hover {
+        text-decoration: underline;
+      }
+
+      /* === STATS === */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .stat-card {
+        background: linear-gradient(
+          135deg,
+          var(--purple-700),
+          var(--purple-900)
+        );
+        color: white;
+        padding: 22px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: var(--shadow-card);
+      }
+
+      .stat-value {
+        font-size: 1.8em;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .stat-label {
+        font-size: 0.85em;
+        opacity: 0.9;
+      }
+
+      /* === CONTENT FEED === */
+      .content-item {
+        display: flex;
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--divider);
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .content-item:last-child {
+        border-bottom: none;
+      }
+
+      .content-item:hover {
+        background: #f9f6ff;
+        border-radius: 12px;
+        padding-left: 8px;
+      }
+
+      .content-thumb {
+        width: 120px;
+        height: 80px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .content-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .content-meta h3 {
+        font-weight: 700;
+        margin-bottom: 6px;
+        font-size: 1.05em;
+      }
+
+      .content-meta p {
+        font-size: 0.85em;
+        color: var(--text-light);
+        margin-bottom: 8px;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75em;
+        font-weight: 700;
+      }
+
+      .tag-trending {
+        background: #fce4ec;
+        color: var(--magenta);
+      }
+      .tag-new {
+        background: #e3f2fd;
+        color: var(--cyan);
+      }
+      .tag-featured {
+        background: #ede7f6;
+        color: var(--purple-700);
+      }
+
+      /* === TOPIC & ONLINE PANEL === */
+      .panel-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow-card);
+        margin-bottom: 24px;
+      }
+
+      .panel-title {
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: var(--purple-800);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .topic-item {
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #f9f6ff;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .topic-item:hover {
+        background: #ede7f6;
+      }
+
+      .topic-count {
+        background: var(--purple-600);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+      }
+
+      .online-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 0;
+        cursor: pointer;
+      }
+
+      .online-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid white;
+        position: relative;
+      }
+
+      .status-dot {
+        position: absolute;
+        bottom: 2px;
+        right: 2px;
+        width: 10px;
+        height: 10px;
+        background: #66bb6a;
+        border: 2px solid white;
+        border-radius: 50%;
+      }
+
+      .online-info h4 {
+        font-weight: 600;
+        font-size: 0.95em;
+      }
+
+      .online-info p {
+        font-size: 0.82em;
+        color: var(--text-light);
+      }
+
+      /* === BUTTON === */
+      .btn-gradient {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--magenta), #d81b60);
+        color: white;
+        border: none;
+        border-radius: 16px;
+        font-weight: 700;
+        font-size: 1em;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        box-shadow: 0 6px 18px rgba(236, 64, 122, 0.3);
+        transition: all 0.3s;
+      }
+
+      .btn-gradient:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(236, 64, 122, 0.4);
+      }
+
+      /* === TABLE === */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th {
+        text-align: left;
+        padding: 14px;
+        font-weight: 700;
+        color: var(--purple-900);
+        border-bottom: 2px solid var(--divider);
+      }
+      td {
+        padding: 14px;
+        border-bottom: 1px solid var(--divider);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .trend-up {
+        color: #66bb6a;
+        font-weight: 600;
+      }
+      .trend-down {
+        color: #ef5350;
+        font-weight: 600;
+      }
+
+      /* === RESPONSIVE === */
+      @media (max-width: 900px) {
+        .main {
+          margin-left: 0;
+        }
+        .sidebar {
+          display: none;
+        }
+        .header {
+          padding: 0 20px;
+        }
+        .search-box {
+          width: 240px;
+        }
+        .content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SIDEBAR KIRI -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">CX</div>
+        <div class="brand-text">
+          <h1>CREATIVEX</h1>
+          <p>Knowledge System untuk Kreator</p>
+        </div>
+      </div>
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item active" data-page="dashboard">
+          <i class="fas fa-home"></i> Dashboard
+        </li>
+        <li class="nav-item" data-page="panduan">
+          <i class="fas fa-book-open"></i> Panduan & SOP
+        </li>
+        <li class="nav-item" data-page="template">
+          <i class="fas fa-layer-group"></i> Template & Toolkit
+        </li>
+        <li class="nav-item" data-page="forum">
+          <i class="fas fa-comments"></i> Forum Ide
+        </li>
+        <li class="nav-item" data-page="konten">
+          <i class="fas fa-folder-plus"></i> Konten Saya
+        </li>
+        <li class="nav-item" data-page="analytics">
+          <i class="fas fa-chart-line"></i> Analytics
+        </li>
+      </ul>
+      <div class="user-card">
+        <div class="user-profile">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=150&h=150&q=80"
+            class="user-avatar"
+          />
+          <div class="user-info">
+            <h3>Rina Widyawati</h3>
+            <p>Video & TikTok Creator</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input
+            type="text"
+            placeholder="Cari template, panduan, ide, atau diskusi..."
+          />
+        </div>
+        <div class="header-actions">
+          <button class="action-btn">
+            <i class="fas fa-bell"></i>
+            <span class="badge">9</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-envelope"></i>
+            <span class="badge">4</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-cog"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main class="content" id="mainContent">
+        <!-- Awal: Dashboard (default) -->
+        <div class="dashboard-layout">
+          <div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value">84</div>
+                <div class="stat-label">Konten Diakses</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">22</div>
+                <div class="stat-label">Kontribusi</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">4.2</div>
+                <div class="stat-label">Avg. Engagement</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">+15%</div>
+                <div class="stat-label">Growth Rate</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <i class="fas fa-fire"></i> Update Terbaru
+                </h2>
+                <a href="#" class="link"
+                  >Lihat Semua <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+              <div
+                class="content-item"
+                onclick="alert('Detail: Panduan Reels Viral 2025')"
+              >
+                <div class="content-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80"
+                    alt="Reels Guide"
+                  />
+                </div>
+                <div class="content-meta">
+                  <h3>Panduan Reels Viral 2025 (Update Algoritma)</h3>
+                  <p><i class="fas fa-user"></i> Tim CREATIVEX • 2 jam lalu</p>
+                  <span class="tag tag-trending">TRENDING</span>
+                </div>
+              </div>
+              <div
+                class="content-item"
+                onclick="alert('Detail: Template Canva Pro')"
+              >
+                <div class="content-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80"
+                    alt="Canva Template"
+                  />
+                </div>
+                <div class="content-meta">
+                  <h3>Template Canva Pro – Konten Edukasi Instagram</h3>
+                  <p><i class="fas fa-user"></i> Dinda Pratama • Kemarin</p>
+                  <span class="tag tag-new">BARU</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <i class="fas fa-chart-line"></i> Konten Terpopuler
+                </h2>
+                <a href="#" class="link"
+                  >Lihat Analytics <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Judul</th>
+                    <th>Kategori</th>
+                    <th>Views</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Script Konten Edukasi 60 Detik</td>
+                    <td>Video</td>
+                    <td>1.820</td>
+                    <td class="trend-up">
+                      <i class="fas fa-arrow-up"></i> +22%
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Panduan Caption Viral</td>
+                    <td>Sosial Media</td>
+                    <td>1.240</td>
+                    <td class="trend-up">
+                      <i class="fas fa-arrow-up"></i> +15%
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Template Thumbnail YouTube</td>
+                    <td>Grafis</td>
+                    <td>980</td>
+                    <td class="trend-down">
+                      <i class="fas fa-arrow-down"></i> -4%
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL KANAN (Hanya di Dashboard) -->
+          <div>
+            <div class="panel-card">
+              <h3 class="panel-title">
+                <i class="fas fa-users"></i> Creator Online
+              </h3>
+              <div
+                class="online-item"
+                onclick="alert('Chat dengan Dinda Pratama')"
+              >
+                <div class="online-avatar">
+                  <img
+                    src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=150&h=150&q=80"
+                  />
+                  <span class="status-dot"></span>
+                </div>
+                <div class="online-info">
+                  <h4>Dinda Pratama</h4>
+                  <p>Content Strategist</p>
+                </div>
+              </div>
+              <div
+                class="online-item"
+                onclick="alert('Chat dengan Raka Mahendra')"
+              >
+                <div class="online-avatar">
+                  <img
+                    src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=150&h=150&q=80"
+                  />
+                  <span class="status-dot"></span>
+                </div>
+                <div class="online-info">
+                  <h4>Raka Mahendra</h4>
+                  <p>Video Editor</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3 class="panel-title">
+                <i class="fas fa-hashtag"></i> Topik Diskusi
+              </h3>
+              <div
+                class="topic-item"
+                onclick="alert('Diskusi: #IdeKontenMingguIni')"
+              >
+                <span>#IdeKontenMingguIni</span>
+                <span class="topic-count">34</span>
+              </div>
+              <div
+                class="topic-item"
+                onclick="alert('Diskusi: #CopywritingEdukasi')"
+              >
+                <span>#CopywritingEdukasi</span>
+                <span class="topic-count">27</span>
+              </div>
+              <div
+                class="topic-item"
+                onclick="alert('Diskusi: #AlgoritmaReels')"
+              >
+                <span>#AlgoritmaReels</span>
+                <span class="topic-count">41</span>
+              </div>
+            </div>
+
+            <button
+              class="btn-gradient"
+              onclick="alert('Form Upload Ide Baru')"
+            >
+              <i class="fas fa-lightbulb"></i> Bagikan Ide Kreatif
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function loadPage(page) {
+        const main = document.getElementById("mainContent");
+        const items = document.querySelectorAll(".nav-item");
+        items.forEach((item) => item.classList.remove("active"));
+        document
+          .querySelector(`.nav-item[data-page="${page}"]`)
+          .classList.add("active");
+
+        let content = "";
+
+        switch (page) {
+          case "dashboard":
+            content = `
+            <div class="dashboard-layout">
+              <div>
+                <div class="stats-grid">
+                  <div class="stat-card">
+                    <div class="stat-value">84</div>
+                    <div class="stat-label">Konten Diakses</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-value">22</div>
+                    <div class="stat-label">Kontribusi</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-value">4.2</div>
+                    <div class="stat-label">Avg. Engagement</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-value">+15%</div>
+                    <div class="stat-label">Growth Rate</div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-fire"></i> Update Terbaru</h2>
+                    <a href="#" class="link">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+                  </div>
+                  <div class="content-item" onclick="alert('Detail: Panduan Reels Viral 2025')">
+                    <div class="content-thumb">
+                      <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" alt="Reels Guide" />
+                    </div>
+                    <div class="content-meta">
+                      <h3>Panduan Reels Viral 2025 (Update Algoritma)</h3>
+                      <p><i class="fas fa-user"></i> Tim CREATIVEX • 2 jam lalu</p>
+                      <span class="tag tag-trending">TRENDING</span>
+                    </div>
+                  </div>
+                  <div class="content-item" onclick="alert('Detail: Template Canva Pro')">
+                    <div class="content-thumb">
+                      <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" alt="Canva Template" />
+                    </div>
+                    <div class="content-meta">
+                      <h3>Template Canva Pro – Konten Edukasi Instagram</h3>
+                      <p><i class="fas fa-user"></i> Dinda Pratama • Kemarin</p>
+                      <span class="tag tag-new">BARU</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> Konten Terpopuler</h2>
+                    <a href="#" class="link">Lihat Analytics <i class="fas fa-arrow-right"></i></a>
+                  </div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>No</th>
+                        <th>Judul</th>
+                        <th>Kategori</th>
+                        <th>Views</th>
+                        <th>Trend</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>Script Konten Edukasi 60 Detik</td>
+                        <td>Video</td>
+                        <td>1.820</td>
+                        <td class="trend-up"><i class="fas fa-arrow-up"></i> +22%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <div class="panel-card">
+                  <h3 class="panel-title"><i class="fas fa-users"></i> Creator Online</h3>
+                  <div class="online-item" onclick="alert('Chat dengan Dinda Pratama')">
+                    <div class="online-avatar">
+                      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=150&h=150&q=80" />
+                      <span class="status-dot"></span>
+                    </div>
+                    <div class="online-info">
+                      <h4>Dinda Pratama</h4>
+                      <p>Content Strategist</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel-card">
+                  <h3 class="panel-title"><i class="fas fa-hashtag"></i> Topik Diskusi</h3>
+                  <div class="topic-item" onclick="alert('Diskusi: #IdeKontenMingguIni')">
+                    <span>#IdeKontenMingguIni</span>
+                    <span class="topic-count">34</span>
+                  </div>
+                </div>
+
+                <button class="btn-gradient" onclick="alert('Form Upload Ide Baru')">
+                  <i class="fas fa-lightbulb"></i> Bagikan Ide Kreatif
+                </button>
+              </div>
+            </div>
+          `;
+            break;
+
+          case "panduan":
+            content = `
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-book-open"></i> Panduan & SOP Konten</h2>
+                <a href="#" class="link">+ Tambah Panduan</a>
+              </div>
+              <div class="content-item" onclick="alert('Detail: Panduan Membuat Video Edukasi 60 Detik')">
+                <div class="content-thumb">
+                  <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" />
+                </div>
+                <div class="content-meta">
+                  <h3>Panduan Membuat Video Edukasi 60 Detik</h3>
+                  <p><i class="fas fa-user"></i> Tim CREATIVEX • 1 minggu lalu</p>
+                  <span class="tag tag-featured">FEATURED</span>
+                </div>
+              </div>
+              <div class="content-item" onclick="alert('Detail: SOP Penyusunan Script Konten')">
+                <div class="content-thumb">
+                  <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" />
+                </div>
+                <div class="content-meta">
+                  <h3>SOP Penyusunan Script Konten (Versi 2.0)</h3>
+                  <p><i class="fas fa-user"></i> Dinda Pratama • 3 hari lalu</p>
+                  <span class="tag tag-new">BARU</span>
+                </div>
+              </div>
+            </div>
+          `;
+            break;
+
+          case "template":
+            content = `
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-layer-group"></i> Template Kreatif</h2>
+                <a href="#" class="link">+ Upload Template</a>
+              </div>
+              <div class="content-item" onclick="alert('Detail: Template Canva Pro – Konten Edukasi Instagram')">
+                <div class="content-thumb">
+                  <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" />
+                </div>
+                <div class="content-meta">
+                  <h3>Template Canva Pro – Konten Edukasi Instagram</h3>
+                  <p><i class="fas fa-user"></i> Dinda Pratama • Kemarin</p>
+                  <span class="tag tag-new">BARU</span>
+                </div>
+              </div>
+              <div class="content-item" onclick="alert('Detail: Template Premiere Pro – Konten Edukasi 60 Detik')">
+                <div class="content-thumb">
+                  <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" />
+                </div>
+                <div class="content-meta">
+                  <h3>Template Premiere Pro – Konten Edukasi 60 Detik</h3>
+                  <p><i class="fas fa-user"></i> Raka Mahendra • 2 hari lalu</p>
+                  <span class="tag tag-trending">TRENDING</span>
+                </div>
+              </div>
+            </div>
+          `;
+            break;
+
+          case "forum":
+            content = `
+            <div class="card">
+              <button class="btn-gradient" style="width: auto; margin-bottom: 24px;" onclick="alert('Form Buat Diskusi Baru')">
+                <i class="fas fa-plus"></i> Buat Diskusi Baru
+              </button>
+              <div class="content-item" onclick="alert('Detail: Diskusi: Ide Konten Edukasi untuk Anak Usia 6-12 Tahun')">
+                <div class="content-thumb">
+                  <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" />
+                </div>
+                <div class="content-meta">
+                  <h3>Ide Konten Edukasi untuk Anak Usia 6-12 Tahun</h3>
+                  <p><i class="fas fa-comments"></i> 8 balasan • Rina Widyawati • 3 jam lalu</p>
+                  <span class="tag tag-trending">TRENDING</span>
+                </div>
+              </div>
+              <div class="content-item" onclick="alert('Detail: Diskusi: Copywriting Edukasi yang Menarik')">
+                <div class="content-thumb">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" />
+                </div>
+                <div class="content-meta">
+                  <h3>Copywriting Edukasi yang Menarik</h3>
+                  <p><i class="fas fa-comments"></i> 12 balasan • Dinda Pratama • 1 hari lalu</p>
+                  <span class="tag tag-new">BARU</span>
+                </div>
+              </div>
+            </div>
+          `;
+            break;
+
+          case "konten":
+            content = `
+            <div class="stats-grid">
+              <div class="stat-card" style="background: linear-gradient(135deg, #26C6DA, #00ACC1);">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Konten Upload</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">84</div>
+                <div class="stat-label">Total Views</div>
+              </div>
+            </div>
+            <div class="card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Konten</th>
+                    <th>Status</th>
+                    <th>Views</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Script Konten Edukasi 60 Detik</strong></td>
+                    <td><span style="background: #E8F5E9; color: #2E7D32; padding: 4px 10px; border-radius: 12px; font-size: 0.85em;">✓ Published</span></td>
+                    <td>1.820</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Template Canva Pro – Konten Edukasi Instagram</strong></td>
+                    <td><span style="background: #FFF3E0; color: #F57C00; padding: 4px 10px; border-radius: 12px; font-size: 0.85em;">⏳ Review</span></td>
+                    <td>-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+            break;
+
+          case "analytics":
+            content = `
+            <div class="card">
+              <div style="text-align: center; padding: 60px; color: var(--text-light);">
+                <i class="fas fa-chart-area" style="font-size: 4em; opacity: 0.3; margin-bottom: 20px;"></i>
+                <h3>Grafik Performa Minggu Ini</h3>
+                <p>Data visualisasi analitik akan muncul di sini</p>
+              </div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value">84</div>
+                <div class="stat-label">Total Views</div>
+              </div>
+              <div class="stat-card" style="background: linear-gradient(135deg, #FFB300, #F57C00);">
+                <div class="stat-value">22</div>
+                <div class="stat-label">Konten Aktif</div>
+              </div>
+            </div>
+          `;
+            break;
+        }
+
+        main.innerHTML = content;
+      }
+
+      // Init
+      document.querySelectorAll(".nav-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          const page = item.getAttribute("data-page");
+          loadPage(page);
+        });
+      });
+
+      window.addEventListener("load", () => loadPage("dashboard"));
+    </script>
+  </body>
+</html>
