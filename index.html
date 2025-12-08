@@ -49,6 +49,24 @@
         overflow-x: hidden;
       }
 
+      /* === Sidebar Backdrop (NEW) === */
+      .sidebar-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 99; /* Di bawah sidebar (100) dan di atas konten utama */
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease-out;
+      }
+      .sidebar.open + .sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
       /* === SIDEBAR === */
       .sidebar {
         width: 280px;
@@ -61,7 +79,7 @@
         height: 100vh;
         z-index: 100;
         box-shadow: 6px 0 24px rgba(0, 0, 0, 0.12);
-        transition: var(--transition);
+        transition: transform 0.4s ease-out;
       }
       .brand {
         padding: 0 28px 32px;
@@ -659,7 +677,89 @@
         border-radius: 12px;
       }
 
-      /* === RESPONSIVENESS === */
+      /* === CUSTOM MODAL (PERBARUAN) === */
+      .custom-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 16, 33, 0.65); /* Darker backdrop */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease-out;
+      }
+      .custom-modal.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-content {
+        background: var(--surface);
+        padding: 40px;
+        border-radius: var(--radius);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        transform: scale(0.9);
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .custom-modal.visible .modal-content {
+        transform: scale(1);
+      }
+      .modal-icon {
+        font-size: 3.5em;
+        color: var(--gold); /* Menggunakan warna Gold untuk peringatan */
+        margin-bottom: 20px;
+        animation: pulse 1.5s infinite; /* Efek berdenyut */
+      }
+      /* Icon untuk sukses/alert */
+      .modal-icon.success {
+        color: var(--teal-600);
+        animation: none;
+      }
+      /* Icon untuk error */
+      .modal-icon.error {
+        color: var(--btn-danger);
+        animation: none;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      #modalTitle {
+        font-size: 1.5em;
+        font-weight: 800;
+        color: var(--navy-900);
+        margin-bottom: 10px;
+      }
+      #modalMessage {
+        color: var(--text-light);
+        margin-bottom: 30px;
+        font-size: 1.05em;
+      }
+      .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      /* === RESPONSIVENESS (MOBILE) === */
       @media (max-width: 1200px) {
         .dashboard-layout {
           grid-template-columns: 1fr;
@@ -669,21 +769,31 @@
         }
       }
       @media (max-width: 992px) {
+        /* Sidebar positioning for mobile */
         .main {
           margin-left: 0;
         }
         .sidebar {
-          transform: translateX(-280px);
+          transform: translateX(
+            -280px
+          ); /* Sembunyikan sidebar (di luar layar) */
           height: 100%;
+          position: fixed;
+          top: 0;
+          left: 0;
         }
         .sidebar.open {
-          transform: translateX(0);
+          transform: translateX(0); /* Tampilkan sidebar */
         }
         .menu-toggle {
-          display: block;
+          display: block; /* Tampilkan tombol toggle di mobile */
         }
         .header {
           padding: 0 24px;
+        }
+        /* Perbaikan Header Action Buttons di mobile */
+        .header-actions {
+          gap: 16px;
         }
         .search-box {
           width: 100%;
@@ -703,7 +813,7 @@
           max-width: 180px;
         }
         .header-actions {
-          gap: 16px;
+          gap: 12px; /* Lebih rapat di layar sangat kecil */
         }
         .btn {
           padding: 12px 20px;
@@ -758,7 +868,7 @@
       <div class="user-card">
         <div
           class="user-profile"
-          onclick="alert('Membuka halaman profil Rina Widyawati')"
+          onclick="customAlert('Membuka halaman profil Rina Widyawati', 'Informasi Profil', 'fas fa-user')"
         >
           <img
             src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop"
@@ -772,6 +882,8 @@
         </div>
       </div>
     </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
     <div class="main">
       <header class="header">
@@ -838,7 +950,7 @@
               href="#"
               class="link"
               style="font-size: 1em"
-              onclick="alert('Redirect ke halaman daftar')"
+              onclick="customAlert('Fitur Daftar belum tersedia.', 'Informasi', 'fas fa-info-circle')"
               >Daftar di sini</a
             >
           </p>
@@ -846,7 +958,155 @@
       </div>
     </div>
 
+    <div class="custom-modal" id="confirmModal">
+      <div class="modal-content">
+        <i class="fas fa-exclamation-triangle modal-icon" id="modalIcon"></i>
+        <h3 id="modalTitle">Konfirmasi Tindakan</h3>
+        <p id="modalMessage">
+          Apakah Anda yakin ingin melanjutkan tindakan ini?
+        </p>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
     <script>
+      // Variabel untuk menyimpan callback konfirmasi
+      let resolveConfirm;
+
+      // =========================================================================================================
+      // =========================== FUNGSI MODAL KUSTOM (CONFIRM & ALERT) =======================================
+      // =========================================================================================================
+
+      function setModalContent(
+        message,
+        title,
+        iconClass,
+        isAlert = false,
+        confirmText,
+        cancelText = "Batal"
+      ) {
+        const modal = document.getElementById("confirmModal");
+        const modalActions = document.getElementById("modalActions");
+        const iconElement = document.getElementById("modalIcon");
+
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalMessage").textContent = message;
+
+        // Atur Icon dan Warna
+        iconElement.className = `${iconClass} modal-icon`;
+        iconElement.classList.remove("success", "error"); // Reset classes
+        if (
+          iconClass.includes("check") ||
+          title.toLowerCase().includes("berhasil")
+        ) {
+          iconElement.classList.add("success");
+        } else if (
+          iconClass.includes("times") ||
+          title.toLowerCase().includes("gagal")
+        ) {
+          iconElement.classList.add("error");
+        }
+
+        // Bersihkan tombol aksi
+        modalActions.innerHTML = "";
+
+        if (isAlert) {
+          // Mode ALERT (Hanya tombol OK)
+          const btnOk = document.createElement("button");
+          btnOk.className = "btn btn-primary";
+          btnOk.id = "btnConfirm";
+          btnOk.textContent = confirmText || "OK";
+          modalActions.appendChild(btnOk);
+
+          // Pasang listener sekali untuk tombol OK
+          btnOk.onclick = () => closeModal(true);
+
+          // Hapus listener Cancel jika ada
+          document
+            .getElementById("btnCancel")
+            ?.removeEventListener("click", handleCancel);
+
+          // Ganti warna jika sukses
+          if (iconElement.classList.contains("success")) {
+            btnOk.classList.remove("btn-danger");
+            btnOk.classList.add("btn-primary");
+          } else {
+            btnOk.classList.remove("btn-danger", "btn-primary");
+            btnOk.classList.add("btn-primary");
+          }
+        } else {
+          // Mode CONFIRM (Tombol Batal dan Konfirmasi)
+          const btnCancel = document.createElement("button");
+          btnCancel.className = "btn btn-outline";
+          btnCancel.id = "btnCancel";
+          btnCancel.textContent = cancelText;
+
+          const btnConfirm = document.createElement("button");
+          btnConfirm.className = "btn btn-danger"; // Default danger for confirmation
+          btnConfirm.id = "btnConfirm";
+          btnConfirm.textContent = confirmText;
+
+          modalActions.appendChild(btnCancel);
+          modalActions.appendChild(btnConfirm);
+
+          // Pasang listener
+          btnConfirm.onclick = () => closeModal(true);
+          btnCancel.onclick = () => closeModal(false);
+        }
+
+        modal.classList.add("visible");
+      }
+
+      /**
+       * Menampilkan dialog konfirmasi kustom.
+       * @param {string} message Pesan yang akan ditampilkan.
+       * @param {string} [title="Konfirmasi Tindakan"] Judul modal.
+       * @param {string} [confirmText="Ya, Lanjutkan"] Teks tombol konfirmasi.
+       * @returns {Promise<boolean>} Resolves true jika Dikonfirmasi, false jika Dibatalkan.
+       */
+      function customConfirm(
+        message,
+        title = "Konfirmasi Tindakan",
+        confirmText = "Ya, Lanjutkan",
+        iconClass = "fas fa-exclamation-triangle"
+      ) {
+        setModalContent(message, title, iconClass, false, confirmText, "Batal");
+
+        return new Promise((resolve) => {
+          resolveConfirm = resolve;
+        });
+      }
+
+      /**
+       * Menampilkan dialog notifikasi kustom (menggantikan alert).
+       * @param {string} message Pesan yang akan ditampilkan.
+       * @param {string} [title="Informasi"] Judul modal.
+       * @param {string} [iconClass="fas fa-info-circle"] Ikon yang digunakan.
+       */
+      function customAlert(
+        message,
+        title = "Informasi",
+        iconClass = "fas fa-info-circle"
+      ) {
+        setModalContent(message, title, iconClass, true, "OK");
+
+        return new Promise((resolve) => {
+          resolveConfirm = resolve;
+        });
+      }
+
+      function closeModal(result) {
+        const modal = document.getElementById("confirmModal");
+        modal.classList.remove("visible");
+        if (resolveConfirm) {
+          resolveConfirm(result);
+          resolveConfirm = null;
+        }
+      }
+
+      // =========================================================================================================
+      // =========================== DATA & LOGIKA APLIKASI ======================================================
+      // =========================================================================================================
+
       const initialData = {
         panduan: [
           {
@@ -1031,14 +1291,12 @@
           forum: localStorage.getItem("forum"),
           konten: localStorage.getItem("konten"),
         };
-        // Cek apakah ada data di localStorage, jika tidak, inisialisasi dengan initialData
         if (!stored.panduan) {
           Object.keys(initialData).forEach((key) => {
             localStorage.setItem(key, JSON.stringify(initialData[key]));
           });
           return initialData;
         }
-        // Jika ada, parse dan kembalikan
         return {
           panduan: JSON.parse(stored.panduan),
           template: JSON.parse(stored.template),
@@ -1055,7 +1313,6 @@
 
       function generateId(type) {
         const data = loadData();
-        // Gunakan optional chaining dan nullish coalescing untuk menghindari error
         const maxId =
           data[type]?.reduce((max, item) => Math.max(max, item.id), 0) ?? 0;
         return maxId + 1;
@@ -1065,37 +1322,56 @@
         const loginPage = document.getElementById("loginPage");
         const main = document.querySelector(".main");
         const sidebar = document.querySelector(".sidebar");
+        const backdrop = document.getElementById("sidebarBackdrop");
+
         if (isVisible) {
           loginPage.classList.add("visible");
           main.style.display = "none";
           sidebar.style.display = "none";
+          backdrop.style.display = "none";
           localStorage.setItem("isLoggedIn", "false");
         } else {
           loginPage.classList.remove("visible");
-          // Pastikan main dan sidebar ditampilkan kembali
           main.style.display = "flex";
           sidebar.style.display = "flex";
+          backdrop.style.display = "block"; // Pastikan backdrop ada tetapi opacity 0 di desktop
           localStorage.setItem("isLoggedIn", "true");
           renderPage("dashboard");
         }
       }
 
-      function handleLogout() {
-        if (confirm("Anda yakin ingin keluar?")) {
+      // MODIFIED: Menggunakan customConfirm
+      async function handleLogout() {
+        const isConfirmed = await customConfirm(
+          "Anda yakin ingin keluar dari Knowledge System CREATIVEX?",
+          "Konfirmasi Logout",
+          "Ya, Logout",
+          "fas fa-sign-out-alt"
+        );
+        if (isConfirmed) {
           showLogin(true);
         }
       }
 
+      // === FUNGSI LOGIN YANG DIPERBAIKI (ALERT diganti customAlert) ===
       function handleLogin(event) {
         event.preventDefault();
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value.trim();
-        // Logika sederhana untuk simulasi login
         if (email === "rina@creativ.ex" && password === "12345678") {
-          alert("Login Berhasil! Selamat datang Rina Widyawati.");
-          showLogin(false);
+          customAlert(
+            "Login Berhasil! Selamat datang Rina Widyawati.",
+            "Akses Diberikan",
+            "fas fa-check-circle"
+          ).then(() => {
+            showLogin(false); // Sembunyikan halaman login dan tampilkan dashboard setelah alert ditutup
+          });
         } else {
-          alert("Email atau Password salah. Coba: rina@creativ.ex / 12345678");
+          customAlert(
+            "Email atau Password salah. Coba: rina@creativ.ex / 12345678",
+            "Login Gagal",
+            "fas fa-times-circle"
+          );
         }
       }
 
@@ -1161,7 +1437,7 @@
                               ${onlineCreators
                                 .map(
                                   (creator) => `
-                                  <div class="online-item" onclick="alert('Chat dengan ${creator.name}')">
+                                  <div class="online-item" onclick="customAlert('Fitur chat ke ${creator.name} belum diimplementasikan.', 'Fitur Belum Tersedia', 'fas fa-info-circle')">
                                       <div class="online-avatar" style="background-image: url('${creator.avatar}')">
                                           <span class="status-dot"></span>
                                       </div>
@@ -1319,7 +1595,7 @@
         document.getElementById("mainContent").innerHTML = content;
         if (page === "analytics") {
           initChart();
-          updateChartButtons("weekly"); // Set default active button
+          updateChartButtons("weekly");
         }
       }
 
@@ -1329,7 +1605,6 @@
           new: "BARU",
           featured: "UNGGULAN",
         };
-        const tagKey = type === "konten" ? "status" : "tag";
         const tagClass =
           type === "konten"
             ? item.status === "Published"
@@ -1370,7 +1645,6 @@
                   </div>`;
         }
 
-        // Tambahkan onclick pada content-item untuk tampilan detail
         return `
           <div class="content-item" onclick="viewItem(${item.id}, '${type}')">
               <div class="content-thumb"><img src="${img}" alt="${item.title}" /></div>
@@ -1521,7 +1795,7 @@
             ],
             konten: [
               "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=300&h=200&fit=crop",
-            ], // Placeholder for konten
+            ],
           };
           const randomImg = imgPool[type]
             ? imgPool[type][Math.floor(Math.random() * imgPool[type].length)]
@@ -1543,17 +1817,20 @@
           if (type === "panduan" || type === "template") {
             newItem.img =
               document.getElementById("imgUrl")?.value.trim() || randomImg;
-            newItem.tag = "new"; // Set default tag for new item
+            newItem.tag = "new";
           }
 
           data[type].push(newItem);
         }
 
         saveData(data);
-        alert(
-          id ? "Data berhasil diperbarui!" : "Konten baru berhasil disimpan!"
-        );
-        renderPage(type);
+        customAlert(
+          id ? "Data berhasil diperbarui!" : "Konten baru berhasil disimpan!",
+          id ? "Perbarui Berhasil" : "Simpan Berhasil",
+          "fas fa-check-circle"
+        ).then(() => {
+          renderPage(type);
+        });
       }
 
       function editItem(id, type) {
@@ -1561,23 +1838,47 @@
         if (item) showForm(type, item);
       }
 
-      function deleteItem(id, type) {
-        if (!confirm("Yakin ingin menghapus item ini secara permanen?")) return;
+      // MODIFIED: Menggunakan customConfirm
+      async function deleteItem(id, type) {
+        const titles = {
+          panduan: "Panduan",
+          template: "Template",
+          forum: "Diskusi",
+          konten: "Konten",
+        };
+
+        const isConfirmed = await customConfirm(
+          `Apakah Anda yakin ingin menghapus ${titles[type]} ini secara permanen? Tindakan ini tidak dapat dibatalkan.`,
+          `Hapus ${titles[type]}`,
+          "Ya, Hapus Permanen"
+        );
+
+        if (!isConfirmed) return;
+
         const data = loadData();
         data[type] = data[type].filter((item) => item.id !== id);
         saveData(data);
-        alert("Item berhasil dihapus.");
-        renderPage(type);
+        customAlert(
+          "Item berhasil dihapus.",
+          "Hapus Berhasil",
+          "fas fa-trash"
+        ).then(() => {
+          renderPage(type);
+        });
       }
 
       function viewItem(id, type) {
-        alert(`Anda melihat detail item ID: ${id} di ${type}`);
+        customAlert(
+          `Anda melihat detail item ID: ${id} di ${type}. Fitur tampilan detail belum diimplementasikan.`,
+          "Lihat Detail",
+          "fas fa-eye"
+        );
       }
 
       let performanceChart = null;
       function initChart() {
         const ctx = document.getElementById("performanceChart");
-        if (!ctx) return; // Exit if chart context is not available
+        if (!ctx) return;
 
         if (performanceChart) {
           performanceChart.destroy();
@@ -1601,6 +1902,10 @@
               borderColor: "rgba(13,148,136,1)",
               borderWidth: 2,
               tension: 0.4,
+              pointBackgroundColor: "rgba(13,148,136,1)",
+              pointBorderColor: "#fff",
+              pointHoverBackgroundColor: "#fff",
+              pointHoverBorderColor: "rgba(13,148,136,1)",
             },
           ],
         };
@@ -1610,7 +1915,7 @@
           data: dataWeekly,
           options: {
             responsive: true,
-            maintainAspectRatio: false, // Penting untuk Chart.js di container berdimensi tetap
+            maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
               tooltip: { mode: "index", intersect: false },
@@ -1646,11 +1951,14 @@
                 borderColor: "rgba(13,148,136,1)",
                 borderWidth: 2,
                 tension: 0.4,
+                pointBackgroundColor: "rgba(13,148,136,1)",
+                pointBorderColor: "#fff",
+                pointHoverBackgroundColor: "#fff",
+                pointHoverBorderColor: "rgba(13,148,136,1)",
               },
             ],
           };
         } else {
-          // monthly
           newData = {
             labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
             datasets: [
@@ -1661,6 +1969,10 @@
                 borderColor: "rgba(212,175,55,1)",
                 borderWidth: 2,
                 tension: 0.4,
+                pointBackgroundColor: "rgba(212,175,55,1)",
+                pointBorderColor: "#fff",
+                pointHoverBackgroundColor: "#fff",
+                pointHoverBorderColor: "rgba(212,175,55,1)",
               },
             ],
           };
@@ -1671,49 +1983,77 @@
         updateChartButtons(period);
       }
 
-      // Event Listeners
-      document
-        .getElementById("menuToggle")
-        .addEventListener("click", () =>
-          document.querySelector(".sidebar").classList.toggle("open")
-        );
-      document
-        .getElementById("loginForm")
-        .addEventListener("submit", handleLogin);
+      // === Event Listeners BARU dan MODIFIED (Mengganti alert/prompt bawaan) ===
+      const sidebarElement = document.querySelector(".sidebar");
+      const menuToggle = document.getElementById("menuToggle");
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+      const loginForm = document.getElementById("loginForm");
+
+      // Fungsi untuk menutup sidebar (dipanggil oleh backdrop dan nav-item)
+      function closeSidebar() {
+        if (window.innerWidth <= 992) {
+          sidebarElement.classList.remove("open");
+        }
+      }
+
+      // 1. Toggle Sidebar: Mengaktifkan fungsionalitas buka/tutup
+      menuToggle.addEventListener("click", () =>
+        sidebarElement.classList.toggle("open")
+      );
+
+      // 2. Close Sidebar via Backdrop
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      // 3. Close Sidebar setelah navigasi
       document.querySelectorAll(".nav-item").forEach((item) => {
         item.addEventListener("click", () => {
           const page = item.getAttribute("data-page");
           if (page === "logout") handleLogout();
           else renderPage(page);
-          // Tutup sidebar di tampilan mobile setelah navigasi
-          if (window.innerWidth <= 992)
-            document.querySelector(".sidebar").classList.remove("open");
+          closeSidebar(); // Menutup setelah klik navigasi
         });
       });
 
-      // Header action buttons
+      // Header action buttons (Mengganti alert)
       document
         .getElementById("btnNotification")
         .addEventListener("click", () =>
-          alert("Notifikasi: Anda memiliki 3 pemberitahuan.")
+          customAlert(
+            "Anda memiliki 3 pemberitahuan baru.",
+            "Notifikasi Terbaru",
+            "fas fa-bell"
+          )
         );
       document
         .getElementById("btnMessage")
         .addEventListener("click", () =>
-          alert("Pesan: Anda memiliki 1 pesan baru.")
+          customAlert(
+            "Anda memiliki 1 pesan baru dari Dinda Pratama.",
+            "Pesan Baru",
+            "fas fa-envelope"
+          )
         );
       document
         .getElementById("btnSettings")
-        .addEventListener("click", () => alert("Membuka halaman pengaturan."));
+        .addEventListener("click", () =>
+          customAlert(
+            "Membuka halaman pengaturan sistem.",
+            "Pengaturan",
+            "fas fa-cog"
+          )
+        );
       document
         .getElementById("btnLogout")
         .addEventListener("click", handleLogout);
 
-      // Initial render
+      // Initial render dan PENAMBAHAN EVENT LISTENER LOGIN
       document.addEventListener("DOMContentLoaded", () => {
-        // Inisialisasi data di localStorage jika belum ada
+        if (loginForm) {
+          loginForm.addEventListener("submit", handleLogin);
+        }
+
         loadData();
-        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true"; // Periksa string "true"
+        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
         if (isLoggedIn) {
           showLogin(false);
         } else {
