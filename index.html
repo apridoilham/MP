@@ -12,7 +12,6 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
       :root {
@@ -62,15 +61,14 @@
         height: 100vh;
         z-index: 100;
         box-shadow: 6px 0 24px rgba(0, 0, 0, 0.12);
+        transition: var(--transition);
       }
-
       .brand {
         padding: 0 28px 32px;
         display: flex;
         align-items: center;
         gap: 16px;
       }
-
       .brand-logo {
         width: 52px;
         height: 52px;
@@ -84,7 +82,6 @@
         color: var(--navy-900);
         box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
       }
-
       .brand-text h1 {
         font-size: 1.5em;
         font-weight: 800;
@@ -97,13 +94,11 @@
         opacity: 0.8;
         font-weight: 400;
       }
-
       .nav-menu {
         list-style: none;
         padding: 0 20px;
         flex: 1;
       }
-
       .nav-item {
         padding: 16px 22px;
         margin: 8px 0;
@@ -117,30 +112,25 @@
         transition: var(--transition);
         position: relative;
       }
-
       .nav-item:hover {
         background: rgba(255, 255, 255, 0.12);
-        transform: translateX(8px);
+        transform: translateX(4px);
       }
-
       .nav-item.active {
         background: rgba(13, 148, 136, 0.25);
         color: var(--gold);
         box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
       }
-
       .nav-item i {
         width: 26px;
         font-size: 1.2em;
         text-align: center;
       }
-
       .user-card {
         padding: 24px 28px 0;
         margin-top: auto;
         border-top: 1px solid rgba(255, 255, 255, 0.12);
       }
-
       .user-profile {
         display: flex;
         align-items: center;
@@ -149,13 +139,12 @@
         border-radius: 18px;
         background: rgba(255, 255, 255, 0.08);
         transition: var(--transition);
+        cursor: pointer;
       }
-
       .user-profile:hover {
         background: rgba(255, 255, 255, 0.15);
         transform: translateY(-2px);
       }
-
       .user-avatar {
         width: 50px;
         height: 50px;
@@ -171,8 +160,8 @@
         margin-left: 280px;
         display: flex;
         flex-direction: column;
+        transition: margin-left 0.4s ease-out;
       }
-
       .header {
         height: 80px;
         background: var(--surface);
@@ -180,15 +169,25 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
         z-index: 90;
+        position: sticky;
+        top: 0;
       }
-
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.5em;
+        cursor: pointer;
+        padding: 10px;
+        margin-right: 16px;
+      }
       .search-box {
         position: relative;
         width: 520px;
       }
-
       .search-box input {
         width: 100%;
         padding: 12px 22px 12px 52px;
@@ -200,12 +199,10 @@
         transition: var(--transition);
         font-weight: 500;
       }
-
       .search-box input:focus {
         border-color: var(--teal-600);
         box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
       }
-
       .search-box i {
         position: absolute;
         left: 20px;
@@ -214,13 +211,11 @@
         color: var(--text-light);
         font-size: 1.1em;
       }
-
       .header-actions {
         display: flex;
         align-items: center;
         gap: 24px;
       }
-
       .action-btn {
         background: none;
         border: none;
@@ -232,12 +227,10 @@
         border-radius: 50%;
         transition: var(--transition);
       }
-
       .action-btn:hover {
         background: #f3f4f6;
         transform: translateY(-2px);
       }
-
       .badge {
         position: absolute;
         top: -2px;
@@ -250,32 +243,22 @@
         font-weight: 800;
         box-shadow: 0 2px 6px rgba(212, 175, 55, 0.4);
       }
-
       .content {
         padding: 40px;
         flex: 1;
         opacity: 0;
         animation: fadeIn 0.6s ease-out forwards;
       }
-
       @keyframes fadeIn {
         to {
           opacity: 1;
         }
       }
-
       .dashboard-layout {
         display: grid;
         grid-template-columns: 2fr 1fr;
         gap: 36px;
       }
-
-      @media (max-width: 1200px) {
-        .dashboard-layout {
-          grid-template-columns: 1fr;
-        }
-      }
-
       .card {
         background: var(--surface);
         border-radius: var(--radius);
@@ -285,12 +268,10 @@
         margin-bottom: 32px;
         border: 1px solid var(--divider);
       }
-
       .card:hover {
-        transform: translateY(-6px);
+        transform: translateY(-4px);
         box-shadow: var(--shadow-hover);
       }
-
       .card-header {
         display: flex;
         justify-content: space-between;
@@ -299,7 +280,6 @@
         padding-bottom: 16px;
         border-bottom: 2px solid var(--divider);
       }
-
       .card-title {
         font-size: 1.45em;
         font-weight: 800;
@@ -308,7 +288,6 @@
         align-items: center;
         gap: 14px;
       }
-
       .link {
         color: var(--teal-600);
         text-decoration: none;
@@ -319,16 +298,13 @@
         gap: 8px;
         transition: var(--transition);
       }
-
       .link:hover {
         color: var(--gold);
         text-decoration: underline;
       }
-
       .form-group {
         margin-bottom: 24px;
       }
-
       .form-group label {
         display: block;
         margin-bottom: 10px;
@@ -336,7 +312,6 @@
         color: var(--text);
         font-size: 1.02em;
       }
-
       .form-control {
         width: 100%;
         padding: 14px 18px;
@@ -347,19 +322,15 @@
         transition: var(--transition);
         font-weight: 500;
       }
-
       .form-control:focus {
         border-color: var(--teal-600);
         box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
         outline: none;
       }
-
       textarea.form-control {
         resize: vertical;
         min-height: 100px;
       }
-
-      /* === BUTTONS === */
       .btn {
         padding: 14px 28px;
         border: none;
@@ -375,7 +346,6 @@
         position: relative;
         overflow: hidden;
       }
-
       .btn::before {
         content: "";
         position: absolute;
@@ -391,61 +361,51 @@
         );
         transition: 0.5s;
       }
-
       .btn:hover::before {
         left: 100%;
       }
-
       .btn-primary {
         background: linear-gradient(135deg, var(--teal-600), #087f6f);
         color: white;
         box-shadow: 0 6px 18px rgba(13, 148, 136, 0.3);
       }
-
       .btn-primary:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 25px rgba(13, 148, 136, 0.45);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(13, 148, 136, 0.4);
         color: white;
       }
-
       .btn-outline {
         background: transparent;
         color: var(--teal-600);
         border: 2px solid var(--teal-600);
         box-shadow: 0 4px 10px rgba(13, 148, 136, 0.1);
       }
-
-      .btn-outline:hover {
+      .btn-outline:hover,
+      .btn-outline.active {
         background: rgba(13, 148, 136, 0.05);
-        transform: translateY(-3px);
+        transform: translateY(-1px);
         box-shadow: 0 6px 14px rgba(13, 148, 136, 0.2);
       }
-
       .btn-danger {
         background: linear-gradient(135deg, #ef4444, #dc2626);
         color: white;
         border: none;
         box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
       }
-
       .btn-danger:hover {
-        transform: translateY(-3px);
+        transform: translateY(-2px);
         box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
       }
-
       .btn-gold {
         background: linear-gradient(135deg, var(--gold), #b8860b);
         color: var(--navy-900);
         font-weight: 800;
         box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
       }
-
       .btn-gold:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 24px rgba(212, 175, 55, 0.55);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.55);
       }
-
-      /* === CONTENT ITEMS === */
       .content-item {
         display: flex;
         gap: 24px;
@@ -454,18 +414,16 @@
         transition: var(--transition);
         cursor: pointer;
       }
-
       .content-item:last-child {
         border-bottom: none;
       }
-
       .content-item:hover {
         background: #f8fafc;
         border-radius: 16px;
-        padding-left: 12px;
-        transform: translateX(4px);
+        padding-left: 18px;
+        transform: translateX(0);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
       }
-
       .content-thumb {
         width: 140px;
         height: 90px;
@@ -475,25 +433,21 @@
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
         transition: var(--transition);
       }
-
-      .content-thumb:hover img {
+      .content-item:hover .content-thumb img {
         transform: scale(1.05);
       }
-
       .content-thumb img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         transition: transform 0.5s ease;
       }
-
       .content-meta h3 {
         font-weight: 800;
         margin-bottom: 8px;
         font-size: 1.15em;
         color: var(--navy-800);
       }
-
       .content-meta p {
         font-size: 0.92em;
         color: var(--text-light);
@@ -502,7 +456,6 @@
         align-items: center;
         gap: 6px;
       }
-
       .tag {
         display: inline-block;
         padding: 6px 16px;
@@ -513,7 +466,6 @@
         text-transform: uppercase;
         letter-spacing: 0.5px;
       }
-
       .tag-trending {
         background: #ecfdf5;
         color: #0d9488;
@@ -526,14 +478,11 @@
         background: #fef7ec;
         color: #d97706;
       }
-
-      /* === ACTION BUTTONS (EDIT / HAPUS) === */
       .action-buttons {
         display: flex;
         gap: 8px;
         margin-top: 12px;
       }
-
       .action-btn-small {
         padding: 6px 12px;
         border-radius: 8px;
@@ -546,41 +495,33 @@
         border: none;
         cursor: pointer;
       }
-
       .action-btn-edit {
         background: #e0f2fe;
         color: #0ea5e9;
         border: 1px solid #7dd3fc;
       }
-
       .action-btn-edit:hover {
         background: #bae6fd;
         transform: translateY(-1px);
       }
-
       .action-btn-delete {
         background: #fee2e2;
         color: #dc2626;
         border: 1px solid #fca5a5;
       }
-
       .action-btn-delete:hover {
         background: #fecaca;
         transform: translateY(-1px);
       }
-
       .action-btn-view {
         background: #f0fdf4;
         color: #16a34a;
         border: 1px solid #86efac;
       }
-
       .action-btn-view:hover {
         background: #dcfce7;
         transform: translateY(-1px);
       }
-
-      /* === ONLINE CREATORS === */
       .online-item {
         display: flex;
         align-items: center;
@@ -590,12 +531,10 @@
         border-radius: 14px;
         transition: var(--transition);
       }
-
       .online-item:hover {
         background: #f1f5f9;
         padding-left: 8px;
       }
-
       .online-avatar {
         width: 52px;
         height: 52px;
@@ -605,8 +544,8 @@
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
         background-size: cover;
         background-position: center;
+        flex-shrink: 0;
       }
-
       .status-dot {
         position: absolute;
         bottom: 2px;
@@ -618,19 +557,15 @@
         border-radius: 50%;
         box-shadow: 0 0 6px #10b981;
       }
-
       .online-info h4 {
         font-weight: 700;
         font-size: 1.05em;
         color: var(--text);
       }
-
       .online-info p {
         font-size: 0.88em;
         color: var(--text-light);
       }
-
-      /* === TABLE === */
       table {
         width: 100%;
         border-collapse: collapse;
@@ -651,33 +586,111 @@
       tr:last-child td {
         border-bottom: none;
       }
-
-      /* === ANALYTICS CHART === */
       .chart-container {
         position: relative;
         height: 300px;
         margin-top: 20px;
       }
+      .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        width: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--navy-900) 0%,
+          var(--navy-700) 100%
+        );
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 200;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s ease;
+      }
+      .login-container.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .login-card {
+        background: var(--surface);
+        padding: 40px;
+        border-radius: var(--radius);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+      }
+      .login-logo {
+        font-size: 3em;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: var(--teal-600);
+        background: linear-gradient(45deg, var(--teal-600), #14b8a6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .login-card h2 {
+        font-size: 1.8em;
+        margin-bottom: 8px;
+        color: var(--navy-900);
+        font-weight: 800;
+      }
+      .login-card p {
+        color: var(--text-light);
+        margin-bottom: 30px;
+        font-size: 0.95em;
+      }
+      .login-form .form-group {
+        text-align: left;
+      }
+      .login-form .form-control {
+        border-radius: 12px;
+        padding: 16px 18px;
+        border: 1px solid var(--divider);
+      }
+      .btn-login {
+        width: 100%;
+        margin-top: 20px;
+        padding: 16px;
+        font-size: 1.1em;
+        border-radius: 12px;
+      }
 
-      /* === RESPONSIVE === */
+      /* === RESPONSIVENESS === */
+      @media (max-width: 1200px) {
+        .dashboard-layout {
+          grid-template-columns: 1fr;
+        }
+        .search-box {
+          width: 400px;
+        }
+      }
       @media (max-width: 992px) {
         .main {
           margin-left: 0;
         }
         .sidebar {
-          display: none;
+          transform: translateX(-280px);
+          height: 100%;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .menu-toggle {
+          display: block;
         }
         .header {
           padding: 0 24px;
         }
         .search-box {
-          width: 280px;
+          width: 100%;
+          max-width: 280px;
         }
         .content {
           padding: 28px;
-        }
-        .dashboard-layout {
-          grid-template-columns: 1fr;
         }
         .card-header {
           flex-direction: column;
@@ -685,10 +698,9 @@
           gap: 16px;
         }
       }
-
       @media (max-width: 576px) {
         .search-box {
-          width: 180px;
+          max-width: 180px;
         }
         .header-actions {
           gap: 16px;
@@ -697,11 +709,21 @@
           padding: 12px 20px;
           font-size: 0.95em;
         }
+        .content-item {
+          flex-direction: column;
+          gap: 16px;
+        }
+        .content-thumb {
+          width: 100%;
+          height: 150px;
+        }
+        .content {
+          padding: 20px;
+        }
       }
     </style>
   </head>
   <body>
-    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-logo">CX</div>
@@ -729,12 +751,19 @@
         <li class="nav-item" data-page="analytics">
           <i class="fas fa-chart-line"></i> Analytics
         </li>
+        <li class="nav-item" data-page="logout">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </li>
       </ul>
       <div class="user-card">
-        <div class="user-profile">
+        <div
+          class="user-profile"
+          onclick="alert('Membuka halaman profil Rina Widyawati')"
+        >
           <img
             src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop"
             class="user-avatar"
+            alt="Rina Widyawati Avatar"
           />
           <div>
             <h3>Rina Widyawati</h3>
@@ -744,9 +773,11 @@
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="main">
       <header class="header">
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
         <div class="search-box">
           <i class="fas fa-search"></i>
           <input
@@ -755,28 +786,74 @@
           />
         </div>
         <div class="header-actions">
-          <button class="action-btn">
+          <button class="action-btn" id="btnNotification">
             <i class="fas fa-bell"></i><span class="badge">3</span>
           </button>
-          <button class="action-btn">
+          <button class="action-btn" id="btnMessage">
             <i class="fas fa-envelope"></i><span class="badge">1</span>
           </button>
-          <button class="action-btn"><i class="fas fa-cog"></i></button>
+          <button class="action-btn" id="btnSettings">
+            <i class="fas fa-cog"></i>
+          </button>
+          <button class="action-btn" id="btnLogout" title="Logout">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
         </div>
       </header>
-
       <main class="content" id="mainContent"></main>
     </div>
 
+    <div class="login-container" id="loginPage">
+      <div class="login-card">
+        <div class="login-logo">CX</div>
+        <h2>Selamat Datang Kembali</h2>
+        <p>Masuk ke Knowledge System Kreator Digital Anda.</p>
+        <form class="login-form" id="loginForm">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              placeholder="email@creativ.ex"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              class="form-control"
+              placeholder="Minimal 8 karakter"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-login">
+            <i class="fas fa-sign-in-alt"></i> Masuk Sekarang
+          </button>
+          <p style="margin-top: 25px; font-size: 0.9em">
+            Belum punya akun?
+            <a
+              href="#"
+              class="link"
+              style="font-size: 1em"
+              onclick="alert('Redirect ke halaman daftar')"
+              >Daftar di sini</a
+            >
+          </p>
+        </form>
+      </div>
+    </div>
+
     <script>
-      // Data dummy lengkap dengan gambar unik
       const initialData = {
         panduan: [
           {
             id: 1,
             title: "Panduan Membuat Video Edukasi 60 Detik",
             author: "Tim CREATIVEX",
-            date: Date.now() - 86400000 * 3,
+            date: Date.now() - 864e5 * 3,
             tag: "featured",
             img: "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=300&h=200&fit=crop",
           },
@@ -784,7 +861,7 @@
             id: 2,
             title: "SOP Penyusunan Script Konten (Versi 2.0)",
             author: "Dinda Pratama",
-            date: Date.now() - 86400000 * 1,
+            date: Date.now() - 864e5 * 1,
             tag: "new",
             img: "https://images.unsplash.com/photo-1582053433976-25c00369fc93?w=300&h=200&fit=crop",
           },
@@ -792,7 +869,7 @@
             id: 3,
             title: "Cara Menulis Caption yang Memicu Engagement",
             author: "Raka Mahendra",
-            date: Date.now() - 86400000 * 5,
+            date: Date.now() - 864e5 * 5,
             tag: "trending",
             img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=300&h=200&fit=crop",
           },
@@ -800,7 +877,7 @@
             id: 4,
             title: "Analisis Algoritma Reels & TikTok 2025",
             author: "Tim CREATIVEX",
-            date: Date.now() - 86400000 * 7,
+            date: Date.now() - 864e5 * 7,
             tag: "featured",
             img: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=300&h=200&fit=crop",
           },
@@ -810,7 +887,7 @@
             id: 1,
             title: "Template Canva Pro – Konten Edukasi Instagram",
             author: "Dinda Pratama",
-            date: Date.now() - 86400000 * 1,
+            date: Date.now() - 864e5 * 1,
             tag: "new",
             img: "https://images.unsplash.com/photo-1611162617473-2288e6e5352d?w=300&h=200&fit=crop",
           },
@@ -818,7 +895,7 @@
             id: 2,
             title: "Template Premiere Pro – Konten Edukasi 60 Detik",
             author: "Raka Mahendra",
-            date: Date.now() - 86400000 * 2,
+            date: Date.now() - 864e5 * 2,
             tag: "trending",
             img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=300&h=200&fit=crop",
           },
@@ -826,7 +903,7 @@
             id: 3,
             title: "Template CapCut – Transisi Viral TikTok",
             author: "Alya Putri",
-            date: Date.now() - 86400000 * 4,
+            date: Date.now() - 864e5 * 4,
             tag: "new",
             img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&h=200&fit=crop",
           },
@@ -834,7 +911,7 @@
             id: 4,
             title: "Template Thumbnail YouTube – Edukasi",
             author: "Bima Satria",
-            date: Date.now() - 86400000 * 6,
+            date: Date.now() - 864e5 * 6,
             tag: "featured",
             img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop",
           },
@@ -844,7 +921,7 @@
             id: 1,
             title: "Ide Konten Edukasi untuk Anak Usia 6-12 Tahun",
             author: "Rina Widyawati",
-            date: Date.now() - 3600000 * 3,
+            date: Date.now() - 36e5 * 3,
             replies: 14,
             tag: "trending",
             img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=300&h=200&fit=crop",
@@ -853,7 +930,7 @@
             id: 2,
             title: "Copywriting Edukasi yang Menarik & Tidak Menggurui",
             author: "Dinda Pratama",
-            date: Date.now() - 86400000 * 1,
+            date: Date.now() - 864e5 * 1,
             replies: 22,
             tag: "new",
             img: "https://images.unsplash.com/photo-1522202173115-0b5bf1e4a3e2?w=300&h=200&fit=crop",
@@ -862,7 +939,7 @@
             id: 3,
             title: "Strategi Konten Mingguan untuk Creator Pemula",
             author: "Raka Mahendra",
-            date: Date.now() - 86400000 * 2,
+            date: Date.now() - 864e5 * 2,
             replies: 8,
             tag: "new",
             img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=300&h=200&fit=crop",
@@ -871,7 +948,7 @@
             id: 4,
             title: "Bagaimana Menjaga Konsistensi Konten?",
             author: "Alya Putri",
-            date: Date.now() - 86400000 * 5,
+            date: Date.now() - 864e5 * 5,
             replies: 31,
             tag: "trending",
             img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop",
@@ -882,7 +959,7 @@
             id: 1,
             title: "Script Konten Edukasi 60 Detik",
             author: "Rina Widyawati",
-            date: Date.now() - 86400000 * 1,
+            date: Date.now() - 864e5 * 1,
             description:
               "Script lengkap untuk video edukasi durasi 60 detik tentang literasi digital.",
             status: "Published",
@@ -891,7 +968,7 @@
             id: 2,
             title: "Template Canva Pro – Konten Edukasi Instagram",
             author: "Rina Widyawati",
-            date: Date.now() - 86400000 * 2,
+            date: Date.now() - 864e5 * 2,
             description:
               "Template siap pakai untuk konten edukasi di Instagram dengan 5 variasi layout.",
             status: "Published",
@@ -900,7 +977,7 @@
             id: 3,
             title: "Ide Konten: 7 Hari Literasi Digital",
             author: "Rina Widyawati",
-            date: Date.now() - 86400000 * 3,
+            date: Date.now() - 864e5 * 3,
             description:
               "Rangkaian ide konten selama 7 hari untuk edukasi literasi digital.",
             status: "Review",
@@ -954,114 +1031,160 @@
           forum: localStorage.getItem("forum"),
           konten: localStorage.getItem("konten"),
         };
-
-        if (stored.panduan) {
-          return {
-            panduan: JSON.parse(stored.panduan),
-            template: JSON.parse(stored.template),
-            forum: JSON.parse(stored.forum),
-            konten: JSON.parse(stored.konten),
-          };
-        } else {
+        // Cek apakah ada data di localStorage, jika tidak, inisialisasi dengan initialData
+        if (!stored.panduan) {
           Object.keys(initialData).forEach((key) => {
             localStorage.setItem(key, JSON.stringify(initialData[key]));
           });
           return initialData;
         }
+        // Jika ada, parse dan kembalikan
+        return {
+          panduan: JSON.parse(stored.panduan),
+          template: JSON.parse(stored.template),
+          forum: JSON.parse(stored.forum),
+          konten: JSON.parse(stored.konten),
+        };
       }
 
       function saveData(data) {
-        localStorage.setItem("panduan", JSON.stringify(data.panduan));
-        localStorage.setItem("template", JSON.stringify(data.template));
-        localStorage.setItem("forum", JSON.stringify(data.forum));
-        localStorage.setItem("konten", JSON.stringify(data.konten));
+        Object.keys(data).forEach((key) => {
+          localStorage.setItem(key, JSON.stringify(data[key]));
+        });
       }
 
       function generateId(type) {
         const data = loadData();
-        const maxId = data[type].reduce(
-          (max, item) => Math.max(max, item.id),
-          0
-        );
+        // Gunakan optional chaining dan nullish coalescing untuk menghindari error
+        const maxId =
+          data[type]?.reduce((max, item) => Math.max(max, item.id), 0) ?? 0;
         return maxId + 1;
+      }
+
+      function showLogin(isVisible) {
+        const loginPage = document.getElementById("loginPage");
+        const main = document.querySelector(".main");
+        const sidebar = document.querySelector(".sidebar");
+        if (isVisible) {
+          loginPage.classList.add("visible");
+          main.style.display = "none";
+          sidebar.style.display = "none";
+          localStorage.setItem("isLoggedIn", "false");
+        } else {
+          loginPage.classList.remove("visible");
+          // Pastikan main dan sidebar ditampilkan kembali
+          main.style.display = "flex";
+          sidebar.style.display = "flex";
+          localStorage.setItem("isLoggedIn", "true");
+          renderPage("dashboard");
+        }
+      }
+
+      function handleLogout() {
+        if (confirm("Anda yakin ingin keluar?")) {
+          showLogin(true);
+        }
+      }
+
+      function handleLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        // Logika sederhana untuk simulasi login
+        if (email === "rina@creativ.ex" && password === "12345678") {
+          alert("Login Berhasil! Selamat datang Rina Widyawati.");
+          showLogin(false);
+        } else {
+          alert("Email atau Password salah. Coba: rina@creativ.ex / 12345678");
+        }
+      }
+
+      function updateChartButtons(activePeriod) {
+        document
+          .querySelectorAll(".btn-outline[data-period]")
+          .forEach((btn) => {
+            if (btn.getAttribute("data-period") === activePeriod) {
+              btn.classList.add("active");
+            } else {
+              btn.classList.remove("active");
+            }
+          });
       }
 
       function renderPage(page) {
         const navItems = document.querySelectorAll(".nav-item");
         navItems.forEach((item) => item.classList.remove("active"));
-        document
-          .querySelector(`.nav-item[data-page="${page}"]`)
-          .classList.add("active");
+        const activeItem = document.querySelector(
+          `.nav-item[data-page="${page}"]`
+        );
+        if (activeItem) activeItem.classList.add("active");
 
         let content = "";
         const data = loadData();
-
         switch (page) {
           case "dashboard":
             content = `
-            <div class="dashboard-layout">
-              <div>
-                <div style="margin-bottom:36px;">
-                  <h2 class="card-title"><i class="fas fa-home"></i> Selamat Datang, Rina Widyawati!</h2>
-                  <p style="color:var(--text-light); margin-top:10px; font-size:1.05em;">Kelola panduan, template, dan kolaborasi ide di sini.</p>
-                </div>
-
-                <div class="card">
-                  <div class="card-header">
-                    <h2 class="card-title"><i class="fas fa-book-open"></i> Panduan Terbaru</h2>
-                    <a href="#" class="link" onclick="renderPage('panduan')">Lihat Semua</a>
-                  </div>
-                  ${data.panduan
-                    .slice(0, 3)
-                    .map((item) => renderCard(item, "panduan", true))
-                    .join("")}
-                </div>
-
-                <div class="card">
-                  <div class="card-header">
-                    <h2 class="card-title"><i class="fas fa-comments"></i> Diskusi Aktif</h2>
-                    <a href="#" class="link" onclick="renderPage('forum')">Lihat Semua</a>
-                  </div>
-                  ${data.forum
-                    .slice(0, 3)
-                    .map((item) => renderCard(item, "forum", true))
-                    .join("")}
-                </div>
-              </div>
-
-              <div>
-                <div class="card">
-                  <h3 class="panel-title"><i class="fas fa-users"></i> Creator Online</h3>
-                  ${onlineCreators
-                    .map(
-                      (creator) => `
-                    <div class="online-item" onclick="alert('Chat dengan ${creator.name}')">
-                      <div class="online-avatar" style="background-image: url('${creator.avatar}')">
-                        <span class="status-dot"></span>
+                  <div class="dashboard-layout">
+                      <div>
+                          <div style="margin-bottom:36px;">
+                              <h2 class="card-title"><i class="fas fa-home"></i> Selamat Datang, Rina Widyawati!</h2>
+                              <p style="color:var(--text-light); margin-top:10px; font-size:1.05em;">Kelola panduan, template, dan kolaborasi ide di sini.</p>
+                          </div>
+                          <div class="card">
+                              <div class="card-header">
+                                  <h2 class="card-title"><i class="fas fa-book-open"></i> Panduan Terbaru</h2>
+                                  <a href="#" class="link" onclick="event.preventDefault(); renderPage('panduan')">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+                              </div>
+                              ${data.panduan
+                                .slice(0, 3)
+                                .map((item) =>
+                                  renderCard(item, "panduan", true)
+                                )
+                                .join("")}
+                          </div>
+                          <div class="card">
+                              <div class="card-header">
+                                  <h2 class="card-title"><i class="fas fa-comments"></i> Diskusi Aktif</h2>
+                                  <a href="#" class="link" onclick="event.preventDefault(); renderPage('forum')">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+                              </div>
+                              ${data.forum
+                                .slice(0, 3)
+                                .map((item) => renderCard(item, "forum", true))
+                                .join("")}
+                          </div>
                       </div>
-                      <div class="online-info">
-                        <h4>${creator.name}</h4>
-                        <p>${creator.role}</p>
+                      <div>
+                          <div class="card">
+                              <div class="card-header" style="border-bottom: 1px solid var(--divider); padding-bottom: 12px; margin-bottom: 18px;">
+                                  <h3 class="card-title" style="font-size:1.25em; margin-bottom:0;"><i class="fas fa-users"></i> Creator Online</h3>
+                              </div>
+                              ${onlineCreators
+                                .map(
+                                  (creator) => `
+                                  <div class="online-item" onclick="alert('Chat dengan ${creator.name}')">
+                                      <div class="online-avatar" style="background-image: url('${creator.avatar}')">
+                                          <span class="status-dot"></span>
+                                      </div>
+                                      <div class="online-info">
+                                          <h4>${creator.name}</h4>
+                                          <p>${creator.role}</p>
+                                      </div>
+                                  </div>
+                              `
+                                )
+                                .join("")}
+                          </div>
+                          <div class="card" style="text-align:center; padding:50px; background: linear-gradient(135deg, #f0fdf4, #e6f7ee);">
+                              <i class="fas fa-lightbulb" style="font-size:4em; color:var(--teal-600); margin-bottom:20px; opacity:0.9;"></i>
+                              <h3 style="color:var(--navy-800); margin-bottom:16px;">Ingin Kontribusi?</h3>
+                              <p style="margin:12px 0; color:var(--text); font-weight:500;">Buat panduan, upload template, atau bagikan ide!</p>
+                              <button class="btn btn-gold" style="margin-top:16px;" onclick="renderPage('panduan')">
+                                  <i class="fas fa-plus"></i> Buat Konten Baru
+                              </button>
+                          </div>
                       </div>
-                    </div>
-                  `
-                    )
-                    .join("")}
-                </div>
-
-                <div class="card" style="text-align:center; padding:50px; background: linear-gradient(135deg, #f0fdf4, #e6f7ee);">
-                  <i class="fas fa-lightbulb" style="font-size:4em; color:var(--teal-600); margin-bottom:20px; opacity:0.9;"></i>
-                  <h3 style="color:var(--navy-800); margin-bottom:16px;">Ingin Kontribusi?</h3>
-                  <p style="margin:12px 0; color:var(--text); font-weight:500;">Buat panduan, upload template, atau bagikan ide!</p>
-                  <button class="btn btn-gold" style="margin-top:16px;" onclick="renderPage('panduan')">
-                    <i class="fas fa-plus"></i> Buat Konten Baru
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
+                  </div>`;
             break;
-
           case "panduan":
           case "template":
           case "forum":
@@ -1085,126 +1208,118 @@
               template: "fa-upload",
               forum: "fa-plus",
             };
-
             content = `
-            <div class="card">
-              <div class="card-header">
-                <h2 class="card-title"><i class="fas ${icons[page]}"></i> ${
-              titles[page]
-            }</h2>
-                <button class="btn btn-primary" onclick="showForm('${page}')"><i class="fas ${
+                  <div class="card">
+                      <div class="card-header">
+                          <h2 class="card-title"><i class="fas ${
+                            icons[page]
+                          }"></i> ${titles[page]}</h2>
+                          <button class="btn btn-primary" onclick="showForm('${page}')"><i class="fas ${
               btnIcons[page]
             }"></i> ${btnTexts[page]}</button>
-              </div>
-              ${
-                data[page].length > 0
-                  ? data[page].map((item) => renderCard(item, page)).join("")
-                  : `<p style="text-align:center; color:var(--text-light); padding:30px; font-size:1.1em;">Belum ada data.<br>
-                    <button class="btn btn-outline" style="margin-top:16px;" onclick="showForm('${page}')">${btnTexts[page]}</button>
-                  </p>`
-              }
-            </div>
-          `;
+                      </div>
+                      ${
+                        data[page]?.length > 0
+                          ? data[page]
+                              .map((item) => renderCard(item, page))
+                              .join("")
+                          : `<p style="text-align:center; color:var(--text-light); padding:30px; font-size:1.1em;">Belum ada data.<br>
+                              <button class="btn btn-outline" style="margin-top:16px;" onclick="showForm('${page}')">${btnTexts[page]}</button>
+                            </p>`
+                      }
+                  </div>`;
             break;
-
           case "konten":
             content = `
-            <div class="card">
-              <div class="card-header">
-                <h2 class="card-title"><i class="fas fa-folder-plus"></i> Konten Saya</h2>
-                <button class="btn btn-primary" onclick="showForm('konten')"><i class="fas fa-plus"></i> Upload Konten</button>
-              </div>
-              <table>
-                <thead><tr><th>Konten</th><th>Status</th><th>Aksi</th></tr></thead>
-                <tbody>
-                  ${
-                    data.konten.length > 0
-                      ? data.konten
-                          .map(
-                            (item) => `
-                      <tr>
-                        <td><strong>${
-                          item.title
-                        }</strong><br><small style="color:var(--text-light);">${item.description?.substring(
-                              0,
-                              60
-                            )}...</small></td>
-                        <td>
-                          <span style="background: ${
-                            item.status === "Published"
-                              ? "#dcfce7"
-                              : item.status === "Review"
-                              ? "#fef3c7"
-                              : "#fee2e2"
-                          }; 
-                                     color: ${
-                                       item.status === "Published"
-                                         ? "#166534"
-                                         : item.status === "Review"
-                                         ? "#92400e"
-                                         : "#991b1b"
-                                     }; 
-                                     padding: 6px 14px; border-radius: 30px; font-size: 0.88em; font-weight: 700;">
-                            ${item.status || "Draft"}
-                          </span>
-                        </td>
-                        <td>
-                          <button class="btn-outline" onclick="editItem(${
-                            item.id
-                          }, 'konten')"><i class="fas fa-edit"></i></button>
-                          <button class="btn-danger" onclick="deleteItem(${
-                            item.id
-                          }, 'konten')"><i class="fas fa-trash"></i></button>
-                        </td>
-                      </tr>
-                    `
-                          )
-                          .join("")
-                      : `<tr><td colspan="3" style="text-align:center; color:var(--text-light); padding:30px; font-size:1.1em;">Belum ada konten.</td></tr>`
-                  }
-                </tbody>
-              </table>
-            </div>
-          `;
+                  <div class="card">
+                      <div class="card-header">
+                          <h2 class="card-title"><i class="fas fa-folder-plus"></i> Konten Saya</h2>
+                          <button class="btn btn-primary" onclick="showForm('konten')"><i class="fas fa-plus"></i> Upload Konten</button>
+                      </div>
+                      <table>
+                          <thead><tr><th>Konten</th><th>Status</th><th>Aksi</th></tr></thead>
+                          <tbody>
+                              ${
+                                data.konten?.length > 0
+                                  ? data.konten
+                                      .map(
+                                        (item) => `
+                                      <tr>
+                                          <td><strong>${
+                                            item.title
+                                          }</strong><br><small style="color:var(--text-light);">${item.description?.substring(
+                                          0,
+                                          60
+                                        )}...</small></td>
+                                          <td>
+                                              <span style="background: ${
+                                                item.status === "Published"
+                                                  ? "#dcfce7"
+                                                  : item.status === "Review"
+                                                  ? "#fef3c7"
+                                                  : "#fee2e2"
+                                              }; color: ${
+                                          item.status === "Published"
+                                            ? "#166534"
+                                            : item.status === "Review"
+                                            ? "#92400e"
+                                            : "#991b1b"
+                                        }; padding: 6px 14px; border-radius: 30px; font-size: 0.88em; font-weight: 700;">${
+                                          item.status || "Draft"
+                                        }</span>
+                                          </td>
+                                          <td>
+                                              <button class="action-btn-small action-btn-edit" onclick="editItem(${
+                                                item.id
+                                              }, 'konten')"><i class="fas fa-edit"></i> Edit</button>
+                                              <button class="action-btn-small action-btn-delete" onclick="deleteItem(${
+                                                item.id
+                                              }, 'konten')"><i class="fas fa-trash"></i> Hapus</button>
+                                          </td>
+                                      </tr>
+                                  `
+                                      )
+                                      .join("")
+                                  : `<tr><td colspan="3" style="text-align:center; color:var(--text-light); padding:30px; font-size:1.1em;">Belum ada konten.</td></tr>`
+                              }
+                          </tbody>
+                      </table>
+                  </div>`;
             break;
-
           case "analytics":
             content = `
-            <div class="card">
-              <div class="card-header">
-                <h2 class="card-title"><i class="fas fa-chart-line"></i> Analytics Performa</h2>
-                <div style="display:flex; gap:12px;">
-                  <button class="btn btn-outline" onclick="updateChart('weekly')" style="font-size:0.95em;">Minggu Ini</button>
-                  <button class="btn btn-outline" onclick="updateChart('monthly')" style="font-size:0.95em;">Bulan Ini</button>
-                </div>
-              </div>
-              <div class="chart-container">
-                <canvas id="performanceChart"></canvas>
-              </div>
-              <div style="margin-top:30px; display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
-                <div style="background:#f8fafc; padding:20px; border-radius:14px; text-align:center;">
-                  <div style="font-size:2em; font-weight:800; color:var(--navy-800);">84</div>
-                  <div style="color:var(--text-light); font-size:0.9em;">Total Views</div>
-                </div>
-                <div style="background:#f8fafc; padding:20px; border-radius:14px; text-align:center;">
-                  <div style="font-size:2em; font-weight:800; color:var(--navy-800);">22</div>
-                  <div style="color:var(--text-light); font-size:0.9em;">Kontribusi</div>
-                </div>
-                <div style="background:#f8fafc; padding:20px; border-radius:14px; text-align:center;">
-                  <div style="font-size:2em; font-weight:800; color:var(--navy-800);">+15%</div>
-                  <div style="color:var(--text-light); font-size:0.9em;">Growth Rate</div>
-                </div>
-              </div>
-            </div>
-          `;
+                  <div class="card">
+                      <div class="card-header">
+                          <h2 class="card-title"><i class="fas fa-chart-line"></i> Analytics Performa</h2>
+                          <div id="chartPeriodBtns" style="display:flex; gap:12px;">
+                              <button class="btn btn-outline" data-period="weekly" onclick="updateChart('weekly')" style="font-size:0.95em;">Minggu Ini</button>
+                              <button class="btn btn-outline" data-period="monthly" onclick="updateChart('monthly')" style="font-size:0.95em;">Bulan Ini</button>
+                          </div>
+                      </div>
+                      <div class="chart-container">
+                          <canvas id="performanceChart"></canvas>
+                      </div>
+                      <div style="margin-top:30px; display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
+                          <div style="background:#f8fafc; padding:20px; border-radius:14px; text-align:center;">
+                              <div style="font-size:2em; font-weight:800; color:var(--navy-800);">84</div>
+                              <div style="color:var(--text-light); font-size:0.9em;">Total Views</div>
+                          </div>
+                          <div style="background:#f8fafc; padding:20px; border-radius:14px; text-align:center;">
+                              <div style="font-size:2em; font-weight:800; color:var(--navy-800);">22</div>
+                              <div style="color:var(--text-light); font-size:0.9em;">Kontribusi</div>
+                          </div>
+                          <div style="background:#f8fafc; padding:20px; border-radius:14px; text-align:center;">
+                              <div style="font-size:2em; font-weight:800; color:var(--navy-800);">+15%</div>
+                              <div style="color:var(--text-light); font-size:0.9em;">Growth Rate</div>
+                          </div>
+                      </div>
+                  </div>`;
             break;
         }
-
         document.getElementById("mainContent").innerHTML = content;
-
-        // Jika halaman analytics, inisialisasi chart
         if (page === "analytics") {
           initChart();
+          updateChartButtons("weekly"); // Set default active button
         }
       }
 
@@ -1214,44 +1329,58 @@
           new: "BARU",
           featured: "UNGGULAN",
         };
-        const tag = item.tag
-          ? `<span class="tag tag-${item.tag}">${tagMap[item.tag]}</span>`
+        const tagKey = type === "konten" ? "status" : "tag";
+        const tagClass =
+          type === "konten"
+            ? item.status === "Published"
+              ? "tag-new"
+              : item.status === "Review"
+              ? "tag-featured"
+              : "tag-trending"
+            : `tag-${item.tag}`;
+        const tagText =
+          type === "konten"
+            ? item.status?.toUpperCase()
+            : item.tag
+            ? tagMap[item.tag]
+            : null;
+
+        const tag = tagText
+          ? `<span class="tag ${tagClass}">${tagText}</span>`
           : "";
         const img = item.img || "https://via.placeholder.com/300x200";
+
         let meta = `<p><i class="fas fa-user"></i> ${
           item.author || "Anonim"
         } • ${formatDate(item.date)}</p>`;
-
-        if (type === "forum") {
-          meta = `<p><i class="fas fa-comments"></i> ${
+        if (type === "forum")
+          meta = `<p><i class="fas fa-comment-dots"></i> ${
             item.replies || 0
           } balasan • ${item.author || "Anonim"} • ${formatDate(
             item.date
           )}</p>`;
-        }
 
         let actions = "";
         if (!isDashboard) {
           actions = `
-          <div class="action-buttons">
-            <button class="action-btn-small action-btn-view" onclick="viewItem(${item.id}, '${type}')"><i class="fas fa-eye"></i> Lihat</button>
-            <button class="action-btn-small action-btn-edit" onclick="editItem(${item.id}, '${type}')"><i class="fas fa-edit"></i> Edit</button>
-            <button class="action-btn-small action-btn-delete" onclick="deleteItem(${item.id}, '${type}')"><i class="fas fa-trash"></i> Hapus</button>
-          </div>
-        `;
+                  <div class="action-buttons">
+                      <button class="action-btn-small action-btn-view" onclick="event.stopPropagation(); viewItem(${item.id}, '${type}')"><i class="fas fa-eye"></i> Lihat</button>
+                      <button class="action-btn-small action-btn-edit" onclick="event.stopPropagation(); editItem(${item.id}, '${type}')"><i class="fas fa-edit"></i> Edit</button>
+                      <button class="action-btn-small action-btn-delete" onclick="event.stopPropagation(); deleteItem(${item.id}, '${type}')"><i class="fas fa-trash"></i> Hapus</button>
+                  </div>`;
         }
 
+        // Tambahkan onclick pada content-item untuk tampilan detail
         return `
-        <div class="content-item">
-          <div class="content-thumb"><img src="${img}" alt="${item.title}" /></div>
-          <div class="content-meta">
-            <h3>${item.title}</h3>
-            ${meta}
-            ${tag}
-            ${actions}
-          </div>
-        </div>
-      `;
+          <div class="content-item" onclick="viewItem(${item.id}, '${type}')">
+              <div class="content-thumb"><img src="${img}" alt="${item.title}" /></div>
+              <div class="content-meta">
+                  <h3>${item.title}</h3>
+                  ${meta}
+                  ${tag}
+                  ${actions}
+              </div>
+          </div>`;
       }
 
       function formatDate(timestamp) {
@@ -1263,114 +1392,123 @@
         if (diffMin < 60) return `${diffMin} menit lalu`;
         const diffHour = Math.floor(diffMin / 60);
         if (diffHour < 24) return `${diffHour} jam lalu`;
-        return date.toLocaleDateString("id-ID");
+
+        const diffDay = Math.floor(diffHour / 24);
+        if (diffDay < 7) return `${diffDay} hari lalu`;
+
+        return date.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
       }
 
       function showForm(type, item = null) {
         const titles = {
-          panduan: "Tambah Panduan Baru",
-          template: "Upload Template Baru",
-          forum: "Buat Diskusi Baru",
-          konten: "Upload Konten Baru",
+          panduan: "Panduan Baru",
+          template: "Template Baru",
+          forum: "Diskusi Baru",
+          konten: "Konten Baru",
         };
-
+        const formTitle = `${item ? "Edit" : "Tambah"} ${titles[type]}`;
         let extraFields = "";
-        if (type === "forum") {
+
+        if (type === "forum")
           extraFields = `<div class="form-group"><label>Jumlah Balasan Awal</label><input type="number" id="replies" class="form-control" value="${
             item?.replies || 0
           }" min="0"></div>`;
-        } else if (type === "konten") {
+        else if (type === "konten")
           extraFields = `
-          <div class="form-group"><label>Deskripsi</label><textarea id="description" class="form-control" rows="3">${
-            item?.description || ""
-          }</textarea></div>
-          <div class="form-group"><label>Status</label>
-            <select id="status" class="form-control">
-              <option value="Draft" ${
-                item?.status === "Draft" || !item ? "selected" : ""
-              }>Draft</option>
-              <option value="Review" ${
-                item?.status === "Review" ? "selected" : ""
-              }>Review</option>
-              <option value="Published" ${
-                item?.status === "Published" ? "selected" : ""
-              }>Published</option>
-            </select>
-          </div>
-        `;
-        }
+              <div class="form-group"><label>Deskripsi</label><textarea id="description" class="form-control" rows="3">${
+                item?.description || ""
+              }</textarea></div>
+              <div class="form-group"><label>Status</label>
+                  <select id="status" class="form-control">
+                      <option value="Draft" ${
+                        item?.status === "Draft" || !item ? "selected" : ""
+                      }>Draft</option>
+                      <option value="Review" ${
+                        item?.status === "Review" ? "selected" : ""
+                      }>Review</option>
+                      <option value="Published" ${
+                        item?.status === "Published" ? "selected" : ""
+                      }>Published</option>
+                  </select>
+              </div>`;
+        else
+          extraFields = `<div class="form-group"><label>URL Gambar Thumbnail (Opsional)</label><input type="url" id="imgUrl" class="form-control" value="${
+            item?.img || ""
+          }"></div>`;
 
         const formHTML = `
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">${item ? "Edit" : "Tambah"} ${
-          titles[type]
-        }</h2>
-            <button class="btn btn-outline" onclick="renderPage('${type}')"><i class="fas fa-arrow-left"></i> Kembali</button>
-          </div>
-          <form id="crudForm" onsubmit="handleSubmit(event, '${type}', ${
+          <div class="card">
+              <div class="card-header">
+                  <h2 class="card-title"><i class="fas fa-file-alt"></i> ${formTitle}</h2>
+                  <button class="btn btn-outline" onclick="renderPage('${type}')"><i class="fas fa-arrow-left"></i> Kembali</button>
+              </div>
+              <form id="crudForm" onsubmit="handleSubmit(event, '${type}', ${
           item ? item.id : "null"
         })">
-            <div class="form-group">
-              <label>Judul</label>
-              <input type="text" id="title" class="form-control" value="${
-                item?.title || ""
-              }" required>
-            </div>
-            <div class="form-group">
-              <label>Penulis</label>
-              <input type="text" id="author" class="form-control" value="${
-                item?.author || "Rina Widyawati"
-              }" required>
-            </div>
-            ${extraFields}
-            <div style="display:flex; gap:16px; margin-top:20px;">
-              <button type="submit" class="btn btn-primary">${
-                item ? "Perbarui" : "Simpan"
-              }</button>
-              ${
-                item
-                  ? `<button type="button" class="btn btn-danger" onclick="deleteItem(${item.id}, '${type}')">Hapus</button>`
-                  : ""
-              }
-            </div>
-          </form>
-        </div>
-      `;
-
+                  <div class="form-group">
+                      <label>Judul</label>
+                      <input type="text" id="title" class="form-control" value="${
+                        item?.title || ""
+                      }" required>
+                  </div>
+                  <div class="form-group">
+                      <label>Penulis</label>
+                      <input type="text" id="author" class="form-control" value="${
+                        item?.author || "Rina Widyawati"
+                      }" required>
+                  </div>
+                  ${extraFields}
+                  <div style="display:flex; gap:16px; margin-top:20px;">
+                      <button type="submit" class="btn btn-primary">${
+                        item ? "Perbarui" : "Simpan"
+                      }</button>
+                      ${
+                        item
+                          ? `<button type="button" class="btn btn-danger" onclick="deleteItem(${item.id}, '${type}')">Hapus</button>`
+                          : ""
+                      }
+                  </div>
+              </form>
+          </div>`;
         document.getElementById("mainContent").innerHTML = formHTML;
       }
 
       function handleSubmit(event, type, id = null) {
         event.preventDefault();
         const data = loadData();
-        const title = document.getElementById("title").value;
-        const author = document.getElementById("author").value;
-
+        const title = document.getElementById("title").value.trim();
+        const author = document.getElementById("author").value.trim();
         let newItem;
+
         if (id) {
-          newItem = {
-            id,
-            title,
-            author,
-            date: Date.now(),
-            img: data[type].find((x) => x.id === id)?.img,
-          };
+          const existingItem = data[type].find((x) => x.id === id);
+          newItem = { ...existingItem, id, title, author, date: Date.now() };
+
           if (type === "forum")
             newItem.replies =
               parseInt(document.getElementById("replies").value) || 0;
           if (type === "konten") {
-            newItem.description = document.getElementById("description").value;
+            newItem.description = document
+              .getElementById("description")
+              .value.trim();
             newItem.status = document.getElementById("status").value;
           }
+          if (type === "panduan" || type === "template")
+            newItem.img =
+              document.getElementById("imgUrl")?.value.trim() ||
+              existingItem.img;
+
           data[type] = data[type].map((item) =>
             item.id === id ? newItem : item
           );
         } else {
-          // Generate gambar unik untuk item baru
           const imgPool = {
             panduan: [
-              "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=300&h=200&fit=crop",
+              "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=300&h=200&fit=crop",
               "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=300&h=200&fit=crop",
             ],
             template: [
@@ -1381,40 +1519,45 @@
               "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=300&h=200&fit=crop",
               "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop",
             ],
+            konten: [
+              "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=300&h=200&fit=crop",
+            ], // Placeholder for konten
           };
           const randomImg = imgPool[type]
             ? imgPool[type][Math.floor(Math.random() * imgPool[type].length)]
             : "https://via.placeholder.com/300x200";
 
-          newItem = {
-            id: generateId(type),
-            title,
-            author,
-            date: Date.now(),
-            img: randomImg,
-          };
+          newItem = { id: generateId(type), title, author, date: Date.now() };
+
           if (type === "forum")
             newItem.replies =
               parseInt(document.getElementById("replies").value) || 0;
+
           if (type === "konten") {
-            newItem.description = document.getElementById("description").value;
+            newItem.description = document
+              .getElementById("description")
+              .value.trim();
             newItem.status = document.getElementById("status").value || "Draft";
           }
+
+          if (type === "panduan" || type === "template") {
+            newItem.img =
+              document.getElementById("imgUrl")?.value.trim() || randomImg;
+            newItem.tag = "new"; // Set default tag for new item
+          }
+
           data[type].push(newItem);
         }
 
         saveData(data);
         alert(
-          `${
-            id ? "Data berhasil diperbarui!" : "Konten baru berhasil disimpan!"
-          }`
+          id ? "Data berhasil diperbarui!" : "Konten baru berhasil disimpan!"
         );
         renderPage(type);
       }
 
       function editItem(id, type) {
-        const data = loadData();
-        const item = data[type].find((x) => x.id === id);
+        const item = loadData()[type].find((x) => x.id === id);
         if (item) showForm(type, item);
       }
 
@@ -1431,13 +1574,14 @@
         alert(`Anda melihat detail item ID: ${id} di ${type}`);
       }
 
-      // === CHART.JS ===
       let performanceChart = null;
-
       function initChart() {
-        const ctx = document
-          .getElementById("performanceChart")
-          .getContext("2d");
+        const ctx = document.getElementById("performanceChart");
+        if (!ctx) return; // Exit if chart context is not available
+
+        if (performanceChart) {
+          performanceChart.destroy();
+        }
 
         const dataWeekly = {
           labels: [
@@ -1453,40 +1597,27 @@
             {
               label: "Views",
               data: [120, 180, 210, 190, 240, 260, 300],
-              backgroundColor: "rgba(13, 148, 136, 0.2)",
-              borderColor: "rgba(13, 148, 136, 1)",
+              backgroundColor: "rgba(13,148,136,0.2)",
+              borderColor: "rgba(13,148,136,1)",
               borderWidth: 2,
               tension: 0.4,
             },
           ],
         };
 
-        performanceChart = new Chart(ctx, {
+        performanceChart = new Chart(ctx.getContext("2d"), {
           type: "line",
           data: dataWeekly,
           options: {
             responsive: true,
+            maintainAspectRatio: false, // Penting untuk Chart.js di container berdimensi tetap
             plugins: {
-              legend: {
-                display: false,
-              },
-              tooltip: {
-                mode: "index",
-                intersect: false,
-              },
+              legend: { display: false },
+              tooltip: { mode: "index", intersect: false },
             },
             scales: {
-              y: {
-                beginAtZero: true,
-                grid: {
-                  color: "rgba(0,0,0,0.05)",
-                },
-              },
-              x: {
-                grid: {
-                  color: "rgba(0,0,0,0.05)",
-                },
-              },
+              y: { beginAtZero: true, grid: { color: "rgba(0,0,0,0.05)" } },
+              x: { grid: { color: "rgba(0,0,0,0.05)" } },
             },
           },
         });
@@ -1495,56 +1626,100 @@
       function updateChart(period) {
         if (!performanceChart) return;
 
-        const data =
-          period === "weekly"
-            ? {
-                labels: [
-                  "Senin",
-                  "Selasa",
-                  "Rabu",
-                  "Kamis",
-                  "Jumat",
-                  "Sabtu",
-                  "Minggu",
-                ],
-                datasets: [
-                  {
-                    label: "Views",
-                    data: [120, 180, 210, 190, 240, 260, 300],
-                    backgroundColor: "rgba(13, 148, 136, 0.2)",
-                    borderColor: "rgba(13, 148, 136, 1)",
-                    borderWidth: 2,
-                    tension: 0.4,
-                  },
-                ],
-              }
-            : {
-                labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
-                datasets: [
-                  {
-                    label: "Views",
-                    data: [800, 950, 1200, 1350, 1500, 1800],
-                    backgroundColor: "rgba(212, 175, 55, 0.2)",
-                    borderColor: "rgba(212, 175, 55, 1)",
-                    borderWidth: 2,
-                    tension: 0.4,
-                  },
-                ],
-              };
+        let newData;
+        if (period === "weekly") {
+          newData = {
+            labels: [
+              "Senin",
+              "Selasa",
+              "Rabu",
+              "Kamis",
+              "Jumat",
+              "Sabtu",
+              "Minggu",
+            ],
+            datasets: [
+              {
+                label: "Views",
+                data: [120, 180, 210, 190, 240, 260, 300],
+                backgroundColor: "rgba(13,148,136,0.2)",
+                borderColor: "rgba(13,148,136,1)",
+                borderWidth: 2,
+                tension: 0.4,
+              },
+            ],
+          };
+        } else {
+          // monthly
+          newData = {
+            labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
+            datasets: [
+              {
+                label: "Views",
+                data: [800, 950, 1200, 1350, 1500, 1800],
+                backgroundColor: "rgba(212,175,55,0.2)",
+                borderColor: "rgba(212,175,55,1)",
+                borderWidth: 2,
+                tension: 0.4,
+              },
+            ],
+          };
+        }
 
-        performanceChart.data = data;
+        performanceChart.data = newData;
         performanceChart.update();
+        updateChartButtons(period);
       }
 
-      // Init
+      // Event Listeners
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", () =>
+          document.querySelector(".sidebar").classList.toggle("open")
+        );
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", handleLogin);
       document.querySelectorAll(".nav-item").forEach((item) => {
         item.addEventListener("click", () => {
           const page = item.getAttribute("data-page");
-          renderPage(page);
+          if (page === "logout") handleLogout();
+          else renderPage(page);
+          // Tutup sidebar di tampilan mobile setelah navigasi
+          if (window.innerWidth <= 992)
+            document.querySelector(".sidebar").classList.remove("open");
         });
       });
 
-      renderPage("dashboard");
+      // Header action buttons
+      document
+        .getElementById("btnNotification")
+        .addEventListener("click", () =>
+          alert("Notifikasi: Anda memiliki 3 pemberitahuan.")
+        );
+      document
+        .getElementById("btnMessage")
+        .addEventListener("click", () =>
+          alert("Pesan: Anda memiliki 1 pesan baru.")
+        );
+      document
+        .getElementById("btnSettings")
+        .addEventListener("click", () => alert("Membuka halaman pengaturan."));
+      document
+        .getElementById("btnLogout")
+        .addEventListener("click", handleLogout);
+
+      // Initial render
+      document.addEventListener("DOMContentLoaded", () => {
+        // Inisialisasi data di localStorage jika belum ada
+        loadData();
+        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true"; // Periksa string "true"
+        if (isLoggedIn) {
+          showLogin(false);
+        } else {
+          showLogin(true);
+        }
+      });
     </script>
   </body>
 </html>
