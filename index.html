@@ -852,6 +852,51 @@
         border: 1px solid var(--divider);
       }
 
+      /* Styling untuk Komentar di Detail Forum */
+      .comment-section {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid var(--divider);
+      }
+      .comment-item {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        background: #fdfdfd;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+      }
+      .comment-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .comment-info h5 {
+        font-weight: 700;
+        font-size: 0.95em;
+        margin-bottom: 4px;
+        color: var(--navy-800);
+      }
+      .comment-info p {
+        font-size: 0.9em;
+        color: var(--text);
+        margin: 0;
+      }
+      .comment-date {
+        font-size: 0.8em;
+        color: var(--text-light);
+        margin-top: 5px;
+        display: block;
+      }
+      .forum-detail-page .card {
+        padding: 32px;
+        margin-bottom: 32px;
+        box-shadow: var(--shadow-card);
+      }
+
       /* === RESPONSIVENESS (MOBILE) === */
       @media (max-width: 1200px) {
         .dashboard-layout {
@@ -1017,15 +1062,6 @@
               >
             </div>
           </div>
-
-          <button
-            class="action-btn"
-            id="btnLogout"
-            title="Logout"
-            onclick="handleLogout()"
-          >
-            <i class="fas fa-sign-out-alt"></i>
-          </button>
         </div>
       </header>
       <main class="content" id="mainContent"></main>
@@ -1179,6 +1215,60 @@
         },
       ];
 
+      // Data Komentar Dummy untuk Forum
+      const dummyComments = [
+        {
+          name: "Dinda Pratama",
+          avatar:
+            "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop",
+          text: "Ide yang bagus! Kita bisa fokus pada konsep 'edutainment' agar lebih menarik untuk anak-anak.",
+          date: Date.now() - 36e5 * 2,
+        },
+        {
+          name: "Raka Mahendra",
+          avatar:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+          text: "Setuju dengan Dinda. Visualisasi yang cerah dan karakter yang ramah akan sangat membantu.",
+          date: Date.now() - 36e5 * 1.5,
+        },
+        {
+          name: "Alya Putri",
+          avatar:
+            "https://images.unsplash.com/photo-1573496359149-b28c1f0a7a8c?w=200&h=200&fit=crop",
+          text: "Jangan lupakan aspek keamanan siber yang sederhana untuk mereka.",
+          date: Date.now() - 36e5 * 1,
+        },
+        {
+          name: "Bima Satria",
+          avatar:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+          text: "Bagaimana kalau menggunakan animasi 2D yang lucu?",
+          date: Date.now() - 36e5 * 0.5,
+        },
+        {
+          name: "Citra Dewi",
+          avatar:
+            "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+          text: "Saya bisa membantu merancang tokoh utamanya! Saya punya ide nama 'Siber Si Gesit'.",
+          date: Date.now() - 36e5 * 0.1,
+        },
+      ];
+
+      // Data Pesan Masuk (disimpan di Local Storage agar bisa diperbarui)
+      const initialMessages = [
+        {
+          id: 1,
+          sender: "Dinda Pratama",
+          avatar:
+            "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop",
+          subject: "Draf Template CapCut Baru",
+          content:
+            "Rina, bisakah kamu melihat draf template CapCut baru? Saya butuh umpan balikmu segera. Link drive ada di email terpisah.",
+          date: Date.now() - 36e5 * 1,
+          isRead: false,
+        },
+      ];
+
       // Data Konten Awal
       const initialData = {
         panduan: [
@@ -1202,26 +1292,6 @@
             content:
               "Standar operasional prosedur terbaru untuk penyusunan naskah konten, memastikan alur narasi yang logis dan memenuhi tujuan pembelajaran.",
           },
-          {
-            id: 3,
-            title: "Cara Menulis Caption yang Memicu Engagement",
-            author: "Raka Mahendra",
-            date: Date.now() - 864e5 * 5,
-            tag: "trending",
-            img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=300&h=200&fit=crop",
-            content:
-              "Teknik rahasia dalam menyusun caption yang tidak hanya informatif tetapi juga mendorong interaksi tinggi dari audiens.",
-          },
-          {
-            id: 4,
-            title: "Analisis Algoritma Reels & TikTok 2025",
-            author: "Tim CREATIVEX",
-            date: Date.now() - 864e5 * 7,
-            tag: "featured",
-            img: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=300&h=200&fit=crop",
-            content:
-              "Laporan mendalam mengenai perubahan dan strategi terbaru untuk menguasai algoritma video pendek pada tahun 2025.",
-          },
         ],
         template: [
           {
@@ -1244,26 +1314,6 @@
             content:
               "Preset Premiere Pro (.prproj) yang dioptimalkan untuk video 60 detik cepat dengan grafis teks yang dinamis.",
           },
-          {
-            id: 3,
-            title: "Template CapCut – Transisi Viral TikTok",
-            author: "Alya Putri",
-            date: Date.now() - 864e5 * 4,
-            tag: "new",
-            img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&h=200&fit=crop",
-            content:
-              "Link template CapCut untuk transisi yang sedang viral, cocok untuk konten bertema 'Before vs After' atau 'Dulu vs Sekarang'.",
-          },
-          {
-            id: 4,
-            title: "Template Thumbnail YouTube – Edukasi",
-            author: "Bima Satria",
-            date: Date.now() - 864e5 * 6,
-            tag: "featured",
-            img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop",
-            content:
-              "File PSD untuk 5 gaya thumbnail YouTube edukasi yang terbukti meningkatkan CTR (Click-Through Rate).",
-          },
         ],
         forum: [
           {
@@ -1276,6 +1326,7 @@
             img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=300&h=200&fit=crop",
             content:
               "Diskusi tentang konsep konten yang sederhana, interaktif, dan aman untuk menjangkau audiens anak-anak pra-remaja.",
+            comments: dummyComments,
           },
           {
             id: 2,
@@ -1287,28 +1338,7 @@
             img: "https://images.unsplash.com/photo-1522202173115-0b5bf1e4a3e2?w=300&h=200&fit=crop",
             content:
               "Berbagi tips dan trik dalam menulis teks pemasaran yang bersifat mendidik tanpa terkesan memaksa atau merendahkan pembaca.",
-          },
-          {
-            id: 3,
-            title: "Strategi Konten Mingguan untuk Creator Pemula",
-            author: "Raka Mahendra",
-            date: Date.now() - 864e5 * 2,
-            replies: 8,
-            tag: "new",
-            img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=300&h=200&fit=crop",
-            content:
-              "Jadwal konten yang realistis dan mudah diikuti bagi kreator yang baru memulai perjalanan mereka di media sosial.",
-          },
-          {
-            id: 4,
-            title: "Bagaimana Menjaga Konsistensi Konten?",
-            author: "Alya Putri",
-            date: Date.now() - 864e5 * 5,
-            replies: 31,
-            tag: "trending",
-            img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop",
-            content:
-              "Membahas masalah umum *burnout* dan cara-cara efektif untuk mempertahankan kualitas dan frekuensi unggahan konten dalam jangka panjang.",
+            comments: [],
           },
         ],
         konten: [
@@ -1334,22 +1364,11 @@
               "Template ini mencakup 5 slide berbeda: Judul, Poin Utama, Statistik, Tanya Jawab, dan CTA. Link dapat diakses di Drive.",
             status: "Published",
           },
-          {
-            id: 3,
-            title: "Ide Konten: 7 Hari Literasi Digital",
-            author: "Rina Widyawati",
-            date: Date.now() - 864e5 * 3,
-            description:
-              "Rangkaian ide konten selama 7 hari untuk edukasi literasi digital.",
-            content:
-              "Rencana konten untuk satu minggu penuh yang mencakup topik keamanan siber, privasi, dan etika digital.",
-            status: "Review",
-          },
         ],
       };
 
       const onlineCreators = [
-        // Daftar online creators (tetap sama)
+        // ... (data onlineCreators tetap)
         {
           name: "Dinda Pratama",
           role: "Content Strategist",
@@ -1506,6 +1525,21 @@
         };
       }
 
+      // FUNGSI UNTUK MENGAMBIL PESAN DARI LOCAL STORAGE
+      function loadMessages() {
+        const storedMessages = localStorage.getItem("messages");
+        if (!storedMessages) {
+          localStorage.setItem("messages", JSON.stringify(initialMessages));
+          return initialMessages;
+        }
+        return JSON.parse(storedMessages);
+      }
+
+      // FUNGSI UNTUK MENYIMPAN PESAN KE LOCAL STORAGE
+      function saveMessages(messages) {
+        localStorage.setItem("messages", JSON.stringify(messages));
+      }
+
       function saveData(data) {
         Object.keys(data).forEach((key) => {
           localStorage.setItem(key, JSON.stringify(data[key]));
@@ -1540,6 +1574,26 @@
         if (!userId) return null;
         const users = loadUsers();
         return users.find((user) => user.id === parseInt(userId));
+      }
+
+      function formatDate(timestamp) {
+        if (!timestamp) return "Baru saja";
+        const now = new Date();
+        const date = new Date(timestamp);
+        const diffMin = Math.floor((now - date) / 60000);
+        if (diffMin < 1) return "Baru saja";
+        if (diffMin < 60) return `${diffMin} menit lalu`;
+        const diffHour = Math.floor(diffMin / 60);
+        if (diffHour < 24) return `${diffHour} jam lalu`;
+
+        const diffDay = Math.floor(diffHour / 24);
+        if (diffDay < 7) return `${diffDay} hari lalu`;
+
+        return date.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
       }
 
       // =========================================================================================================
@@ -1768,10 +1822,6 @@
               </div>
           `;
         document.getElementById("mainContent").innerHTML = content;
-        document
-          .querySelector(`.nav-item[data-page="logout"]`)
-          ?.classList.remove("active");
-        // Nonaktifkan tombol navigasi saat di halaman profil
         document.querySelectorAll(".nav-item").forEach((item) => {
           if (item.getAttribute("data-page") !== "profile") {
             item.classList.remove("active");
@@ -1894,22 +1944,207 @@
         );
       }
 
+      function renderCustomPage(pageType) {
+        let title, contentHtml, icon;
+        const messages = loadMessages();
+
+        if (pageType === "notification") {
+          title = "Notifikasi Terbaru";
+          icon = "fas fa-bell";
+          contentHtml = `
+                  <p class="text-light">Anda memiliki 3 notifikasi yang belum dibaca:</p>
+                  <ul style="list-style: none; padding-left: 0; margin-top: 15px;">
+                      <li style="padding: 10px 0; border-bottom: 1px dashed var(--divider);"><i class="fas fa-check-circle text-success" style="color:var(--teal-600);"></i> Panduan 'Video Edukasi 60 Detik' telah di-review.</li>
+                      <li style="padding: 10px 0; border-bottom: 1px dashed var(--divider);"><i class="fas fa-comment-dots text-info"></i> Diskusi 'Konsistensi Konten' menerima 5 balasan baru.</li>
+                      <li style="padding: 10px 0;"><i class="fas fa-star text-warning" style="color:var(--gold);"></i> Anda menerima badge 'Contributor Level 2'.</li>
+                  </ul>
+                  <button class="btn btn-outline" style="margin-top: 20px;">Tandai Semua Sudah Dibaca</button>
+              `;
+        } else if (pageType === "message") {
+          title = "Pesan Masuk (Inbox)";
+          icon = "fas fa-envelope";
+
+          const messageList = messages
+            .map(
+              (msg) => `
+                  <div style="margin-top: 15px; border: 1px solid var(--divider); padding: 15px; border-radius: 12px; background: ${
+                    msg.isRead ? "#fff" : "#fefefe"
+                  };">
+                      <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                          <strong>Dari: ${
+                            msg.sender
+                          }</strong> <span class="comment-date">${formatDate(
+                msg.date
+              )}</span>
+                      </div>
+                      <p style="margin-top: 8px;">${msg.content.substring(
+                        0,
+                        80
+                      )}${msg.content.length > 80 ? "..." : ""}</p>
+                      <button class="btn btn-primary btn-small" style="margin-top: 10px;" onclick="renderReplyMessagePage('${
+                        msg.sender
+                      }', ${
+                msg.id
+              })"><i class="fas fa-reply"></i> Balas Pesan</button>
+                  </div>
+              `
+            )
+            .join("");
+
+          contentHtml = `
+                  <p class="text-light">Anda memiliki ${
+                    messages.filter((msg) => !msg.isRead).length
+                  } pesan baru.</p>
+                  ${messageList}
+                  <p style="margin-top: 20px; color: var(--text-light);">* Fitur *messaging* penuh belum diimplementasikan.</p>
+              `;
+        } else {
+          // Default settings page
+          title = "Pengaturan Umum";
+          icon = "fas fa-cog";
+          contentHtml = `
+                  <p class="text-light">Gunakan menu *dropdown* di ikon Pengaturan (<i class="fas fa-cog"></i>) pada *header* untuk mengakses Profil dan Logout.</p>
+                  <ul style="list-style: disc; margin-left: 20px; margin-top: 20px; color: var(--text-light);">
+                    <li>Untuk edit data diri: Pilih **Profil Saya**.</li>
+                    <li>Untuk keluar akun: Pilih **Logout**.</li>
+                  </ul>
+              `;
+        }
+
+        document.getElementById("mainContent").innerHTML = `
+              <div class="card">
+                  <div class="card-header">
+                      <h2 class="card-title"><i class="${icon}"></i> ${title}</h2>
+                  </div>
+                  ${contentHtml}
+              </div>
+          `;
+
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((item) => item.classList.remove("active"));
+        document
+          .querySelector(`.nav-item[data-page="logout"]`)
+          ?.classList.remove("active");
+      }
+
+      // FUNGSI BALAS PESAN BARU
+      function renderReplyMessagePage(recipientName, messageId = null) {
+        const currentUser = getCurrentUser();
+        const messages = loadMessages();
+
+        // Tandai pesan sebagai sudah dibaca jika diakses melalui ID
+        if (messageId) {
+          const msgIndex = messages.findIndex((msg) => msg.id === messageId);
+          if (msgIndex !== -1 && !messages[msgIndex].isRead) {
+            messages[msgIndex].isRead = true;
+            saveMessages(messages);
+            // Perbarui badge notifikasi di header
+            document.querySelector("#btnMessage .badge").textContent =
+              messages.filter((msg) => !msg.isRead).length || 0;
+          }
+        }
+
+        const content = `
+              <div class="card">
+                  <div class="card-header">
+                      <h2 class="card-title"><i class="fas fa-reply"></i> Balas Pesan</h2>
+                      <button class="btn btn-outline" onclick="renderPage('message')"><i class="fas fa-arrow-left"></i> Kembali ke Inbox</button>
+                  </div>
+                  <form id="replyForm" onsubmit="handleSendReply(event, '${recipientName}')">
+                      <div class="form-group">
+                          <label>Kepada</label>
+                          <input type="text" class="form-control" value="${recipientName}" disabled>
+                      </div>
+                      <div class="form-group">
+                          <label>Dari</label>
+                          <input type="text" class="form-control" value="${currentUser.name} (${currentUser.role})" disabled>
+                      </div>
+                      <div class="form-group">
+                          <label for="replyText">Isi Balasan</label>
+                          <textarea id="replyText" class="form-control" rows="6" placeholder="Tulis balasan Anda..." required></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Kirim Balasan</button>
+                  </form>
+              </div>
+          `;
+        document.getElementById("mainContent").innerHTML = content;
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((item) => item.classList.remove("active"));
+      }
+
+      function handleSendReply(event, recipientName) {
+        event.preventDefault();
+        const replyText = document.getElementById("replyText").value.trim();
+        const currentUser = getCurrentUser();
+
+        if (replyText.length < 5) {
+          customAlert(
+            "Isi balasan terlalu pendek.",
+            "Gagal Kirim",
+            "fas fa-times-circle"
+          );
+          return;
+        }
+
+        // Simulasikan pengiriman balasan dengan menambahkan pesan baru ke Local Storage
+        const messages = loadMessages();
+        const newMessageId =
+          messages.length > 0 ? Math.max(...messages.map((m) => m.id)) + 1 : 1;
+
+        const newReply = {
+          id: newMessageId,
+          sender: currentUser.name, // Balasan dari Anda sendiri
+          avatar: currentUser.avatar,
+          subject: `Re: ${recipientName}`,
+          content: `[Balasan kepada ${recipientName}]: ${replyText}`,
+          date: Date.now(),
+          isRead: true,
+          isSent: true, // Tambahkan flag untuk membedakan pesan terkirim
+        };
+
+        messages.push(newReply);
+        saveMessages(messages);
+
+        customAlert(
+          `Balasan telah berhasil dikirim ke ${recipientName} dan tersimpan di riwayat pesan Anda!`,
+          "Pesan Terkirim",
+          "fas fa-check-circle"
+        ).then(() => {
+          renderPage("message"); // Kembali ke inbox
+        });
+      }
+
+      // Mengubah renderPage agar bisa menangani halaman Notifikasi dan Pesan
       function renderPage(page) {
-        const navItems = document.querySelectorAll(".nav-item");
-        navItems.forEach((item) => item.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((item) => item.classList.remove("active"));
         const activeItem = document.querySelector(
           `.nav-item[data-page="${page}"]`
         );
         if (activeItem) activeItem.classList.add("active");
 
-        let content = "";
-        const data = loadData();
-        const currentUser = getCurrentUser();
-
         if (page === "profile") {
           renderProfilePage();
           return;
         }
+
+        if (
+          page === "notification" ||
+          page === "message" ||
+          page === "settings"
+        ) {
+          renderCustomPage(page);
+          return;
+        }
+
+        // --- Logika Render Halaman Lainnya ---
+
+        let content = "";
+        const data = loadData();
+        const currentUser = getCurrentUser();
 
         switch (page) {
           case "dashboard":
@@ -2111,14 +2346,20 @@
                   </div>`;
             break;
         }
+
         document.getElementById("mainContent").innerHTML = content;
         if (page === "analytics") {
           initChart();
-          updateChartButtons("weekly");
+          // Panggil updateChartButtons("weekly") untuk inisialisasi tombol aktif
+          document
+            .getElementById("chartPeriodBtns")
+            .querySelector('[data-period="weekly"]')
+            .classList.add("active");
         }
       }
 
-      // Render tampilan item untuk list
+      // ... (Fungsi-fungsi CRUD, viewItem, showForm, handleSubmit, dll. tetap sama)
+
       function renderCard(item, type, isDashboard = false) {
         const tagMap = {
           trending: "TRENDING",
@@ -2136,7 +2377,7 @@
         } • ${formatDate(item.date)}</p>`;
         if (type === "forum")
           meta = `<p><i class="fas fa-comment-dots"></i> ${
-            item.replies || 0
+            item.comments ? item.comments.length : item.replies || 0
           } balasan • ${item.author || "Anonim"} • ${formatDate(
             item.date
           )}</p>`;
@@ -2171,6 +2412,7 @@
 
         if (!file) {
           preview.src = "";
+          preview.style.display = "none";
           fileInput.value = "";
           return;
         }
@@ -2183,6 +2425,7 @@
           );
           event.target.value = "";
           preview.src = "";
+          preview.style.display = "none";
           fileInput.value = "";
           return;
         }
@@ -2190,6 +2433,7 @@
         const reader = new FileReader();
         reader.onloadend = function () {
           preview.src = reader.result;
+          preview.style.display = "block";
           fileInput.value = reader.result; // Simpan Base64 string ke input tersembunyi
         };
         reader.readAsDataURL(file);
@@ -2207,7 +2451,6 @@
         let extraFields = "";
         const currentUser = getCurrentUser();
 
-        // Ambil konten/deskripsi untuk mengisi textarea
         const contentPlaceholder = (item?.content || item?.description || "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
@@ -2215,49 +2458,58 @@
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#039;");
 
-        // Field Gambar (Hanya untuk Panduan/Template/Konten)
         let imageField = "";
+        let tagField = "";
+
+        // Tampilkan field gambar hanya untuk Panduan, Template, Konten Saya
         if (type === "panduan" || type === "template" || type === "konten") {
           imageField = `
                 <div class="form-group">
-                    <label>Gambar Thumbnail (Pilih File)</label>
-                    <input type="file" id="imageFile" accept="image/*" class="form-control" onchange="handleImageUpload(event)">
-                    <p style="font-size:0.9em; color:var(--text-light); margin-top:5px;">File ini akan disimpan di Local Storage.</p>
+                    <label>Gambar Thumbnail (File/URL)</label>
+                    <input type="file" id="imageFile" accept="image/*" class="form-control" onchange="handleImageUpload(event)" style="margin-bottom: 5px;">
+                    
                     <input type="hidden" id="fileImageBase64" value="${
                       item?.img || ""
                     }">
                     <img id="imagePreview" src="${item?.img || ""}" style="${
-            item?.img ? "display:block;" : "display:none;"
+            item?.img
+              ? "display:block; max-width: 100px;"
+              : "display:none; max-width: 100px;"
           }" alt="Preview">
                 </div>
-                ${
-                  type !== "konten"
-                    ? `<div class="form-group">
-                      <label>Tag (Opsional)</label>
-                      <select id="tag" class="form-control">
-                         <option value="">-- Pilih Tag --</option>
-                         <option value="new" ${
-                           item?.tag === "new" ? "selected" : ""
-                         }>BARU</option>
-                         <option value="trending" ${
-                           item?.tag === "trending" ? "selected" : ""
-                         }>TRENDING</option>
-                         <option value="featured" ${
-                           item?.tag === "featured" ? "selected" : ""
-                         }>UNGGULAN</option>
-                     </select>
-                 </div>`
-                    : ""
-                }
+            `;
+        }
+
+        if (type === "panduan" || type === "template") {
+          tagField = `
+                <div class="form-group">
+                    <label>Tag (Opsional)</label>
+                    <select id="tag" class="form-control">
+                       <option value="">-- Pilih Tag --</option>
+                       <option value="new" ${
+                         item?.tag === "new" ? "selected" : ""
+                       }>BARU</option>
+                       <option value="trending" ${
+                         item?.tag === "trending" ? "selected" : ""
+                       }>TRENDING</option>
+                       <option value="featured" ${
+                         item?.tag === "featured" ? "selected" : ""
+                       }>UNGGULAN</option>
+                   </select>
+               </div>
             `;
         }
 
         if (type === "forum")
           extraFields = `
               <div class="form-group"><label>Konten Diskusi</label><textarea id="content" class="form-control" rows="5" required>${contentPlaceholder}</textarea></div>
-              <div class="form-group"><label>Jumlah Balasan Awal</label><input type="number" id="replies" class="form-control" value="${
-                item?.replies || 0
-              }" min="0"></div>
+              ${
+                item
+                  ? `<div class="form-group"><label>Jumlah Balasan Awal</label><input type="number" id="replies" class="form-control" value="${
+                      item?.comments ? item.comments.length : item.replies || 0
+                    }" min="0" disabled></div>`
+                  : ""
+              }
           `;
         else if (type === "konten")
           extraFields = `
@@ -2309,6 +2561,7 @@
                       }" required>
                   </div>
                   ${imageField}
+                  ${tagField}
                   ${extraFields}
                   <div style="display:flex; gap:16px; margin-top:20px;">
                       <button type="submit" class="btn btn-primary">${
@@ -2318,17 +2571,137 @@
               </form>
           </div>`;
         document.getElementById("mainContent").innerHTML = formHTML;
+      }
 
-        // Tampilkan preview jika ada gambar existing (untuk edit)
-        const preview = document.getElementById("imagePreview");
-        if (item?.img && preview) {
-          preview.style.display = "block";
-        } else if (preview) {
-          preview.style.display = "none";
+      // Fungsi untuk menambahkan komentar di Forum
+      function handleAddComment(forumId) {
+        const commentTextarea = document.getElementById("newCommentText");
+        const commentText = commentTextarea.value.trim();
+
+        if (!commentText) {
+          customAlert(
+            "Komentar tidak boleh kosong.",
+            "Validasi",
+            "fas fa-exclamation-triangle"
+          );
+          return;
+        }
+
+        let data = loadData();
+        let forum = data.forum.find((f) => f.id === forumId);
+        const currentUser = getCurrentUser();
+
+        if (forum) {
+          const newComment = {
+            name: currentUser.name,
+            avatar: currentUser.avatar,
+            text: commentText,
+            date: Date.now(),
+          };
+
+          if (!forum.comments) {
+            forum.comments = [];
+          }
+
+          forum.comments.push(newComment);
+          forum.replies = forum.comments.length; // Update jumlah balasan sesuai jumlah komentar
+          saveData(data);
+
+          commentTextarea.value = ""; // Bersihkan textarea
+          renderForumDetailPage(forum); // Muat ulang tampilan detail forum
         }
       }
 
-      // Fungsi untuk menampilkan Detail (Read - DIBUAT LEBIH DETAIL DAN UNIVERSAL)
+      // FUNGSI BARU: Merender halaman detail Forum (Penuh)
+      function renderForumDetailPage(item) {
+        const commentsHtml = item.comments
+          .map(
+            (comment) => `
+              <div class="comment-item">
+                  <img src="${comment.avatar}" alt="${
+              comment.name
+            }" class="comment-avatar">
+                  <div class="comment-info">
+                      <h5>${comment.name}</h5>
+                      <p>${comment.text}</p>
+                      <span class="comment-date">Dibalas ${formatDate(
+                        comment.date
+                      )}</span>
+                  </div>
+              </div>
+          `
+          )
+          .join("");
+
+        const content = `
+              <div class="forum-detail-page">
+                  <div class="card">
+                      <div class="card-header" style="border-bottom: 1px solid var(--divider); padding-bottom: 12px; margin-bottom: 20px;">
+                          <h2 class="card-title"><i class="fas fa-comments"></i> Forum Ide: ${
+                            item.title
+                          }</h2>
+                          <button class="btn btn-outline" onclick="renderPage('forum')"><i class="fas fa-arrow-left"></i> Kembali ke Forum</button>
+                      </div>
+
+                      <div style="padding-top: 10px;">
+                           <div class="content-meta-box" style="justify-content: flex-start; gap: 20px;">
+                              <span><i class="fas fa-user"></i> Penulis: <strong>${
+                                item.author
+                              }</strong></span>
+                              <span><i class="fas fa-calendar-alt"></i> Tanggal Posting: <strong>${formatDate(
+                                item.date
+                              )}</strong></span>
+                              <span><i class="fas fa-tag"></i> Tag: <strong>${
+                                item.tag ? item.tag.toUpperCase() : "N/A"
+                              }</strong></span>
+                           </div>
+
+                           <h4 style="color:var(--navy-800); margin-top: 20px; font-weight: 700;">Isi Ide/Diskusi:</h4>
+                           <div class="content-body" style="border-left: 5px solid var(--gold);">
+                               ${
+                                 item.content ||
+                                 "Tidak ada konten detail yang tersedia."
+                               }
+                           </div>
+
+                           <div style="text-align: right; margin-top: 20px;">
+                               <button class="btn btn-primary" onclick="editItem(${
+                                 item.id
+                               }, 'forum')"><i class="fas fa-edit"></i> Edit Ide</button>
+                               <button class="btn btn-danger" onclick="deleteItem(${
+                                 item.id
+                               }, 'forum')"><i class="fas fa-trash"></i> Hapus Ide</button>
+                           </div>
+                      </div>
+                      
+                      <div class="comment-section">
+                          <h4 style="color:var(--navy-800); margin-bottom: 20px; font-weight: 800;"><i class="fas fa-reply-all"></i> ${
+                            item.comments.length
+                          } Balasan</h4>
+                          
+                          <div style="margin-bottom: 30px;">
+                              <textarea id="newCommentText" class="form-control" rows="3" placeholder="Tambahkan komentar Anda di sini..."></textarea>
+                              <button class="btn btn-primary" style="margin-top: 10px;" onclick="handleAddComment(${
+                                item.id
+                              })"><i class="fas fa-comment"></i> Kirim Komentar</button>
+                          </div>
+                          
+                          ${commentsHtml}
+                      </div>
+                  </div>
+              </div>
+          `;
+
+        document.getElementById("mainContent").innerHTML = content;
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((item) => item.classList.remove("active"));
+        document
+          .querySelector(`.nav-item[data-page="forum"]`)
+          .classList.add("active");
+      }
+
+      // Fungsi untuk menampilkan Detail (Read)
       function viewItem(id, type) {
         const item = loadData()[type].find((x) => x.id === id);
         if (!item)
@@ -2337,6 +2710,14 @@
             "Error",
             "fas fa-times-circle"
           );
+
+        // KHUSUS Forum, render halaman penuh
+        if (type === "forum") {
+          renderForumDetailPage(item);
+          return;
+        }
+
+        // Logika untuk Panduan, Template, Konten Saya (Modal)
 
         const isKontenSaya = type === "konten";
 
@@ -2364,11 +2745,6 @@
                   <span><i class="fas fa-calendar-alt"></i> Tanggal: <strong>${formatDate(
                     item.date
                   )}</strong></span>
-                  ${
-                    item.replies !== undefined
-                      ? `<span><i class="fas fa-comment-dots"></i> Balasan: <strong>${item.replies}</strong></span>`
-                      : ""
-                  }
                   ${
                     item.status
                       ? `<span><i class="fas fa-check-circle"></i> Status: <strong>${item.status}</strong></span>`
@@ -2424,7 +2800,6 @@
         const title = document.getElementById("title").value.trim();
         const author = document.getElementById("author").value.trim();
 
-        // Ambil Base64 dari input tersembunyi
         let imageBase64 = "";
         if (type === "panduan" || type === "template" || type === "konten") {
           imageBase64 = document.getElementById("fileImageBase64").value;
@@ -2437,8 +2812,9 @@
           newItem = { ...existingItem, id, title, author, date: Date.now() };
 
           if (type === "forum") {
-            newItem.replies =
-              parseInt(document.getElementById("replies").value) || 0;
+            newItem.replies = existingItem.comments
+              ? existingItem.comments.length
+              : 0; // Balasan dihitung dari komentar, tidak diubah manual
             newItem.content = document.getElementById("content").value.trim();
           }
           if (type === "konten") {
@@ -2462,17 +2838,16 @@
             item.id === id ? newItem : item
           );
         } else {
-          // Logika Tambah Baru (menggunakan placeholder img dan tag 'new')
           const randomUrl = "https://via.placeholder.com/300x200";
           newItem = { id: Date.now(), title, author, date: Date.now() };
 
           if (type === "forum") {
-            newItem.replies =
-              parseInt(document.getElementById("replies").value) || 0;
+            newItem.replies = 0;
             newItem.content = document.getElementById("content").value.trim();
             newItem.tag = "new";
             newItem.img =
               "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop";
+            newItem.comments = []; // Inisialisasi array komentar
           }
 
           if (type === "konten") {
@@ -2533,26 +2908,6 @@
           "fas fa-trash"
         ).then(() => {
           renderPage(type);
-        });
-      }
-
-      function formatDate(timestamp) {
-        if (!timestamp) return "Baru saja";
-        const now = new Date();
-        const date = new Date(timestamp);
-        const diffMin = Math.floor((now - date) / 60000);
-        if (diffMin < 1) return "Baru saja";
-        if (diffMin < 60) return `${diffMin} menit lalu`;
-        const diffHour = Math.floor(diffMin / 60);
-        if (diffHour < 24) return `${diffHour} jam lalu`;
-
-        const diffDay = Math.floor(diffHour / 24);
-        if (diffDay < 7) return `${diffDay} hari lalu`;
-
-        return date.toLocaleDateString("id-ID", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
         });
       }
 
@@ -2682,6 +3037,7 @@
       // Inisialisasi Event Listeners
       document.addEventListener("DOMContentLoaded", () => {
         loadUsers();
+        loadMessages(); // Muat pesan saat DOM siap
 
         // Setup Form Listeners
         if (loginForm) loginForm.addEventListener("submit", handleLogin);
@@ -2696,37 +3052,25 @@
         document.querySelectorAll(".nav-item").forEach((item) => {
           item.addEventListener("click", () => {
             const page = item.getAttribute("data-page");
+            // Perhatian: Tombol Logout di sidebar tetap ada, tapi di nav-menu
             if (page === "logout") handleLogout();
             else renderPage(page);
             closeSidebar();
           });
         });
 
-        // Header Action Listeners (kini semua pakai customAlert)
+        // Header Action Listeners
         document
           .getElementById("btnNotification")
-          .addEventListener("click", () =>
-            customAlert(
-              "Anda memiliki 3 pemberitahuan baru.",
-              "Notifikasi Terbaru",
-              "fas fa-bell"
-            )
-          );
+          .addEventListener("click", () => renderPage("notification"));
         document
           .getElementById("btnMessage")
-          .addEventListener("click", () =>
-            customAlert(
-              "Anda memiliki 1 pesan baru dari Dinda Pratama.",
-              "Pesan Baru",
-              "fas fa-envelope"
-            )
-          );
+          .addEventListener("click", () => renderPage("message"));
+        // PERBAIKAN: Listener untuk tombol Pengaturan
         document
           .getElementById("btnSettings")
           .addEventListener("click", toggleSettingsDropdown);
-        document
-          .getElementById("btnLogout")
-          .addEventListener("click", handleLogout);
+        // btnLogout di header sudah dihapus.
 
         // Initial load
         const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
