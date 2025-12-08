@@ -261,6 +261,49 @@
         font-weight: 800;
         box-shadow: 0 2px 6px rgba(212, 175, 55, 0.4);
       }
+
+      /* DROPDOWN SETTINGS BARU */
+      .settings-dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropdown-content {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background-color: var(--surface);
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+        border-radius: 12px;
+        margin-top: 10px;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.3s, transform 0.3s;
+      }
+      .settings-dropdown.active .dropdown-content {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .dropdown-item {
+        color: var(--text);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-size: 0.95em;
+      }
+      .dropdown-item:hover {
+        background-color: #f3f4f6;
+      }
+
       .content {
         padding: 40px;
         flex: 1;
@@ -699,6 +742,44 @@
         opacity: 1;
         pointer-events: auto;
       }
+      /* PENTING: Tambahkan .item-detail ke modal-content untuk tampilan detail */
+      .custom-modal #itemDetailModal .modal-content {
+        max-width: 650px; /* Lebarkan sedikit */
+        text-align: left;
+        padding: 30px;
+        max-height: 90vh; /* Tambahkan max height */
+        overflow-y: auto; /* Aktifkan scroll */
+      }
+      /* Styling untuk konten di dalam modal detail */
+      #itemDetailModal .content-body {
+        padding: 20px;
+        border-left: 5px solid var(--teal-500);
+        background: #fdfefe;
+        border-radius: 8px;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        white-space: pre-wrap; /* Mempertahankan format baris/spasi dari textarea */
+        line-height: 1.6;
+        font-size: 1em;
+        color: var(--navy-800);
+        box-shadow: inset 0 0 8px rgba(13, 148, 136, 0.05);
+      }
+      #itemDetailModal .content-meta-box {
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap; /* Pastikan responsif */
+        gap: 10px;
+        font-size: 0.9em;
+        margin-bottom: 15px;
+        color: var(--text-light);
+      }
+      #itemDetailModal .content-meta-box strong {
+        color: var(--navy-800);
+      }
+
       .modal-content {
         background: var(--surface);
         padding: 40px;
@@ -759,6 +840,16 @@
         display: flex;
         justify-content: center;
         gap: 15px;
+      }
+
+      /* Tambahan styling untuk preview gambar di form */
+      #imagePreview {
+        max-width: 100px;
+        max-height: 100px;
+        margin-top: 10px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid var(--divider);
       }
 
       /* === RESPONSIVENESS (MOBILE) === */
@@ -868,10 +959,7 @@
         </li>
       </ul>
       <div class="user-card">
-        <div
-          class="user-profile"
-          onclick="customAlert('Membuka halaman profil ' + getCurrentUser().name, 'Informasi Profil', 'fas fa-user')"
-        >
+        <div class="user-profile" onclick="renderPage('profile')">
           <img
             id="currentUserAvatar"
             src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop"
@@ -907,10 +995,35 @@
           <button class="action-btn" id="btnMessage">
             <i class="fas fa-envelope"></i><span class="badge">1</span>
           </button>
-          <button class="action-btn" id="btnSettings">
-            <i class="fas fa-cog"></i>
-          </button>
-          <button class="action-btn" id="btnLogout" title="Logout">
+
+          <div class="settings-dropdown" id="settingsDropdown">
+            <button
+              class="action-btn"
+              id="btnSettings"
+              onclick="toggleSettingsDropdown(event)"
+            >
+              <i class="fas fa-cog"></i>
+            </button>
+            <div class="dropdown-content">
+              <a
+                class="dropdown-item"
+                onclick="renderPage('profile'); toggleSettingsDropdown(event);"
+                ><i class="fas fa-user-circle"></i> Profil Saya</a
+              >
+              <a
+                class="dropdown-item"
+                onclick="handleLogout(); toggleSettingsDropdown(event);"
+                ><i class="fas fa-sign-out-alt"></i> Logout</a
+              >
+            </div>
+          </div>
+
+          <button
+            class="action-btn"
+            id="btnLogout"
+            title="Logout"
+            onclick="handleLogout()"
+          >
             <i class="fas fa-sign-out-alt"></i>
           </button>
         </div>
@@ -1024,28 +1137,41 @@
         <div class="modal-actions" id="modalActions"></div>
       </div>
     </div>
+
+    <div class="custom-modal" id="itemDetailModal">
+      <div
+        class="modal-content"
+        style="
+          max-width: 650px;
+          text-align: left;
+          padding: 30px;
+          max-height: 90vh;
+          overflow-y: auto;
+        "
+      >
+        <div id="detailContent"></div>
+      </div>
+    </div>
+
     <script>
-      // Variabel untuk menyimpan callback konfirmasi
       let resolveConfirm;
 
-      // Foto profil acak dari Unsplash
       const RANDOM_AVATARS = [
-        "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&q=80", // Pria
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&q=80", // Wanita (Rina Default)
-        "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&q=80", // Wanita 2
-        "https://images.unsplash.com/photo-1573496359149-b28c1f0a7a8c?w=200&h=200&fit=crop&q=80", // Wanita 3
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80", // Pria 2
-        "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&q=80", // Pria 3
-        "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=200&h=200&fit=crop&q=80", // Pria 4
+        "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1573496359149-b28c1f0a7a8c?w=200&h=200&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=200&h=200&fit=crop&q=80",
       ];
 
-      // Kumpulan data awal (Termasuk user default)
       const initialUsers = [
         {
           id: 1,
           name: "Rina Widyawati",
           email: "rina@creativ.ex",
-          password: "12345678", // Hanya untuk demo, jangan gunakan di produksi!
+          password: "12345678",
           role: "Video & TikTok Creator",
           avatar:
             "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
@@ -1053,129 +1179,7 @@
         },
       ];
 
-      // =========================================================================================================
-      // =========================== FUNGSI MODAL KUSTOM (CONFIRM & ALERT) =======================================
-      // =========================================================================================================
-
-      function setModalContent(
-        message,
-        title,
-        iconClass,
-        isAlert = false,
-        confirmText,
-        cancelText = "Batal"
-      ) {
-        const modal = document.getElementById("confirmModal");
-        const modalActions = document.getElementById("modalActions");
-        const iconElement = document.getElementById("modalIcon");
-
-        document.getElementById("modalTitle").textContent = title;
-        document.getElementById("modalMessage").textContent = message;
-
-        // Atur Icon dan Warna
-        iconElement.className = `${iconClass} modal-icon`;
-        iconElement.classList.remove("success", "error"); // Reset classes
-        if (
-          iconClass.includes("check") ||
-          title.toLowerCase().includes("berhasil")
-        ) {
-          iconElement.classList.add("success");
-        } else if (
-          iconClass.includes("times") ||
-          title.toLowerCase().includes("gagal")
-        ) {
-          iconElement.classList.add("error");
-        }
-
-        // Bersihkan tombol aksi
-        modalActions.innerHTML = "";
-
-        if (isAlert) {
-          // Mode ALERT (Hanya tombol OK)
-          const btnOk = document.createElement("button");
-          btnOk.className = "btn btn-primary";
-          btnOk.id = "btnConfirm";
-          btnOk.textContent = confirmText || "OK";
-          modalActions.appendChild(btnOk);
-
-          // Pasang listener sekali untuk tombol OK
-          btnOk.onclick = () => closeModal(true);
-
-          // Ganti warna jika sukses
-          if (iconElement.classList.contains("success")) {
-            btnOk.classList.remove("btn-danger");
-            btnOk.classList.add("btn-primary");
-          } else {
-            btnOk.classList.remove("btn-danger", "btn-primary");
-            btnOk.classList.add("btn-primary");
-          }
-        } else {
-          // Mode CONFIRM (Tombol Batal dan Konfirmasi)
-          const btnCancel = document.createElement("button");
-          btnCancel.className = "btn btn-outline";
-          btnCancel.id = "btnCancel";
-          btnCancel.textContent = cancelText;
-
-          const btnConfirm = document.createElement("button");
-          btnConfirm.className = "btn btn-danger"; // Default danger for confirmation
-          btnConfirm.id = "btnConfirm";
-          btnConfirm.textContent = confirmText;
-
-          modalActions.appendChild(btnCancel);
-          modalActions.appendChild(btnConfirm);
-
-          // Pasang listener
-          btnConfirm.onclick = () => closeModal(true);
-          btnCancel.onclick = () => closeModal(false);
-        }
-
-        modal.classList.add("visible");
-      }
-
-      /**
-       * Menampilkan dialog konfirmasi kustom.
-       */
-      function customConfirm(
-        message,
-        title = "Konfirmasi Tindakan",
-        confirmText = "Ya, Lanjutkan",
-        iconClass = "fas fa-exclamation-triangle"
-      ) {
-        setModalContent(message, title, iconClass, false, confirmText, "Batal");
-
-        return new Promise((resolve) => {
-          resolveConfirm = resolve;
-        });
-      }
-
-      /**
-       * Menampilkan dialog notifikasi kustom (menggantikan alert).
-       */
-      function customAlert(
-        message,
-        title = "Informasi",
-        iconClass = "fas fa-info-circle"
-      ) {
-        setModalContent(message, title, iconClass, true, "OK");
-
-        return new Promise((resolve) => {
-          resolveConfirm = resolve;
-        });
-      }
-
-      function closeModal(result) {
-        const modal = document.getElementById("confirmModal");
-        modal.classList.remove("visible");
-        if (resolveConfirm) {
-          resolveConfirm(result);
-          resolveConfirm = null;
-        }
-      }
-
-      // =========================================================================================================
-      // =========================== DATA & LOGIKA APLIKASI ======================================================
-      // =========================================================================================================
-
+      // Data Konten Awal
       const initialData = {
         panduan: [
           {
@@ -1185,6 +1189,8 @@
             date: Date.now() - 864e5 * 3,
             tag: "featured",
             img: "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=300&h=200&fit=crop",
+            content:
+              "Panduan lengkap langkah demi langkah untuk menghasilkan video edukasi vertikal yang menarik dalam durasi singkat, mencakup script, editing, dan optimasi SEO.",
           },
           {
             id: 2,
@@ -1193,6 +1199,8 @@
             date: Date.now() - 864e5 * 1,
             tag: "new",
             img: "https://images.unsplash.com/photo-1582053433976-25c00369fc93?w=300&h=200&fit=crop",
+            content:
+              "Standar operasional prosedur terbaru untuk penyusunan naskah konten, memastikan alur narasi yang logis dan memenuhi tujuan pembelajaran.",
           },
           {
             id: 3,
@@ -1201,6 +1209,8 @@
             date: Date.now() - 864e5 * 5,
             tag: "trending",
             img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=300&h=200&fit=crop",
+            content:
+              "Teknik rahasia dalam menyusun caption yang tidak hanya informatif tetapi juga mendorong interaksi tinggi dari audiens.",
           },
           {
             id: 4,
@@ -1209,6 +1219,8 @@
             date: Date.now() - 864e5 * 7,
             tag: "featured",
             img: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=300&h=200&fit=crop",
+            content:
+              "Laporan mendalam mengenai perubahan dan strategi terbaru untuk menguasai algoritma video pendek pada tahun 2025.",
           },
         ],
         template: [
@@ -1219,6 +1231,8 @@
             date: Date.now() - 864e5 * 1,
             tag: "new",
             img: "https://images.unsplash.com/photo-1611162617473-2288e6e5352d?w=300&h=200&fit=crop",
+            content:
+              "Template carousel Canva Pro siap pakai untuk 10 post edukasi di Instagram. Link akses tersedia di halaman ini.",
           },
           {
             id: 2,
@@ -1227,6 +1241,8 @@
             date: Date.now() - 864e5 * 2,
             tag: "trending",
             img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=300&h=200&fit=crop",
+            content:
+              "Preset Premiere Pro (.prproj) yang dioptimalkan untuk video 60 detik cepat dengan grafis teks yang dinamis.",
           },
           {
             id: 3,
@@ -1235,6 +1251,8 @@
             date: Date.now() - 864e5 * 4,
             tag: "new",
             img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&h=200&fit=crop",
+            content:
+              "Link template CapCut untuk transisi yang sedang viral, cocok untuk konten bertema 'Before vs After' atau 'Dulu vs Sekarang'.",
           },
           {
             id: 4,
@@ -1243,6 +1261,8 @@
             date: Date.now() - 864e5 * 6,
             tag: "featured",
             img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop",
+            content:
+              "File PSD untuk 5 gaya thumbnail YouTube edukasi yang terbukti meningkatkan CTR (Click-Through Rate).",
           },
         ],
         forum: [
@@ -1254,6 +1274,8 @@
             replies: 14,
             tag: "trending",
             img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=300&h=200&fit=crop",
+            content:
+              "Diskusi tentang konsep konten yang sederhana, interaktif, dan aman untuk menjangkau audiens anak-anak pra-remaja.",
           },
           {
             id: 2,
@@ -1263,6 +1285,8 @@
             replies: 22,
             tag: "new",
             img: "https://images.unsplash.com/photo-1522202173115-0b5bf1e4a3e2?w=300&h=200&fit=crop",
+            content:
+              "Berbagi tips dan trik dalam menulis teks pemasaran yang bersifat mendidik tanpa terkesan memaksa atau merendahkan pembaca.",
           },
           {
             id: 3,
@@ -1272,6 +1296,8 @@
             replies: 8,
             tag: "new",
             img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=300&h=200&fit=crop",
+            content:
+              "Jadwal konten yang realistis dan mudah diikuti bagi kreator yang baru memulai perjalanan mereka di media sosial.",
           },
           {
             id: 4,
@@ -1281,6 +1307,8 @@
             replies: 31,
             tag: "trending",
             img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop",
+            content:
+              "Membahas masalah umum *burnout* dan cara-cara efektif untuk mempertahankan kualitas dan frekuensi unggahan konten dalam jangka panjang.",
           },
         ],
         konten: [
@@ -1291,6 +1319,8 @@
             date: Date.now() - 864e5 * 1,
             description:
               "Script lengkap untuk video edukasi durasi 60 detik tentang literasi digital.",
+            content:
+              "Ini adalah naskah lengkap, frame-by-frame, yang dirancang untuk platform video pendek. Pastikan intonasi cepat dan jelas.",
             status: "Published",
           },
           {
@@ -1300,6 +1330,8 @@
             date: Date.now() - 864e5 * 2,
             description:
               "Template siap pakai untuk konten edukasi di Instagram dengan 5 variasi layout.",
+            content:
+              "Template ini mencakup 5 slide berbeda: Judul, Poin Utama, Statistik, Tanya Jawab, dan CTA. Link dapat diakses di Drive.",
             status: "Published",
           },
           {
@@ -1309,12 +1341,15 @@
             date: Date.now() - 864e5 * 3,
             description:
               "Rangkaian ide konten selama 7 hari untuk edukasi literasi digital.",
+            content:
+              "Rencana konten untuk satu minggu penuh yang mencakup topik keamanan siber, privasi, dan etika digital.",
             status: "Review",
           },
         ],
       };
 
       const onlineCreators = [
+        // Daftar online creators (tetap sama)
         {
           name: "Dinda Pratama",
           role: "Content Strategist",
@@ -1353,8 +1388,104 @@
         },
       ];
 
+      // =========================================================================================================
+      // =========================== FUNGSI MODAL & UTILITY ======================================================
+      // =========================================================================================================
+
+      function setModalContent(
+        message,
+        title,
+        iconClass,
+        isAlert = false,
+        confirmText,
+        cancelText = "Batal"
+      ) {
+        const modal = document.getElementById("confirmModal");
+        const modalActions = document.getElementById("modalActions");
+        const iconElement = document.getElementById("modalIcon");
+
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalMessage").textContent = message;
+
+        iconElement.className = `${iconClass} modal-icon`;
+        iconElement.classList.remove("success", "error");
+        if (
+          iconClass.includes("check") ||
+          title.toLowerCase().includes("berhasil")
+        ) {
+          iconElement.classList.add("success");
+        } else if (
+          iconClass.includes("times") ||
+          title.toLowerCase().includes("gagal")
+        ) {
+          iconElement.classList.add("error");
+        }
+
+        modalActions.innerHTML = "";
+
+        if (isAlert) {
+          const btnOk = document.createElement("button");
+          btnOk.className = "btn btn-primary";
+          btnOk.id = "btnConfirm";
+          btnOk.textContent = confirmText || "OK";
+          modalActions.appendChild(btnOk);
+          btnOk.onclick = () => closeModal(true);
+        } else {
+          const btnCancel = document.createElement("button");
+          btnCancel.className = "btn btn-outline";
+          btnCancel.id = "btnCancel";
+          btnCancel.textContent = cancelText;
+
+          const btnConfirm = document.createElement("button");
+          btnConfirm.className = "btn btn-danger";
+          btnConfirm.id = "btnConfirm";
+          btnConfirm.textContent = confirmText;
+
+          modalActions.appendChild(btnCancel);
+          modalActions.appendChild(btnConfirm);
+
+          btnConfirm.onclick = () => closeModal(true);
+          btnCancel.onclick = () => closeModal(false);
+        }
+
+        modal.classList.add("visible");
+      }
+
+      function customConfirm(
+        message,
+        title = "Konfirmasi Tindakan",
+        confirmText = "Ya, Lanjutkan",
+        iconClass = "fas fa-exclamation-triangle"
+      ) {
+        setModalContent(message, title, iconClass, false, confirmText, "Batal");
+
+        return new Promise((resolve) => {
+          resolveConfirm = resolve;
+        });
+      }
+
+      function customAlert(
+        message,
+        title = "Informasi",
+        iconClass = "fas fa-info-circle"
+      ) {
+        setModalContent(message, title, iconClass, true, "OK");
+
+        return new Promise((resolve) => {
+          resolveConfirm = resolve;
+        });
+      }
+
+      function closeModal(result) {
+        const modal = document.getElementById("confirmModal");
+        modal.classList.remove("visible");
+        if (resolveConfirm) {
+          resolveConfirm(result);
+          resolveConfirm = null;
+        }
+      }
+
       function loadData() {
-        // Load content data
         const stored = {
           panduan: localStorage.getItem("panduan"),
           template: localStorage.getItem("template"),
@@ -1381,12 +1512,9 @@
         });
       }
 
-      // =================================== LOGIKA USER/AUTENTIKASI ===================================
-
       function loadUsers() {
         const storedUsers = localStorage.getItem("users");
         if (!storedUsers) {
-          // Simpan user default jika belum ada
           localStorage.setItem("users", JSON.stringify(initialUsers));
           return initialUsers;
         }
@@ -1414,6 +1542,10 @@
         return users.find((user) => user.id === parseInt(userId));
       }
 
+      // =========================================================================================================
+      // =========================== LOGIKA OTENTIKASI & USER INTERFACE ==========================================
+      // =========================================================================================================
+
       function updateSidebarUser(user) {
         const nameElement = document.getElementById("currentUserName");
         const roleElement = document.getElementById("currentUserRole");
@@ -1439,7 +1571,6 @@
         const sidebar = document.querySelector(".sidebar");
         const backdrop = document.getElementById("sidebarBackdrop");
 
-        // Pastikan halaman register tersembunyi saat menampilkan login/dashboard
         registerPage.classList.remove("visible");
 
         if (isVisible) {
@@ -1455,7 +1586,7 @@
           sidebar.style.display = "flex";
           backdrop.style.display = "block";
           localStorage.setItem("isLoggedIn", "true");
-          updateSidebarUser(getCurrentUser()); // Update info user di sidebar
+          updateSidebarUser(getCurrentUser());
           renderPage("dashboard");
         }
       }
@@ -1473,7 +1604,6 @@
         }
       }
 
-      // MODIFIED: Menggunakan customConfirm
       async function handleLogout() {
         const isConfirmed = await customConfirm(
           "Anda yakin ingin keluar dari Knowledge System CREATIVEX?",
@@ -1486,7 +1616,6 @@
         }
       }
 
-      // LOGIKA PENDAFTARAN BARU
       function handleRegister(event) {
         event.preventDefault();
         const name = document.getElementById("regName").value.trim();
@@ -1527,7 +1656,6 @@
         users.push(newUser);
         saveUsers(users);
 
-        // Setelah daftar, otomatis login
         localStorage.setItem("currentUserId", newUser.id);
 
         customAlert(
@@ -1535,11 +1663,10 @@
           "Pendaftaran Berhasil",
           "fas fa-check-circle"
         ).then(() => {
-          showLogin(false); // Otomatis masuk ke dashboard
+          showLogin(false);
         });
       }
 
-      // LOGIKA LOGIN
       function handleLogin(event) {
         event.preventDefault();
         const email = document.getElementById("email").value.trim();
@@ -1557,7 +1684,7 @@
             "Akses Diberikan",
             "fas fa-check-circle"
           ).then(() => {
-            showLogin(false); // Sembunyikan halaman login dan tampilkan dashboard
+            showLogin(false);
           });
         } else {
           customAlert(
@@ -1568,25 +1695,203 @@
         }
       }
 
-      // =================================== FUNGSI UTILITY & RENDER ===================================
-
-      function generateId(type) {
-        const data = loadData();
-        const maxId =
-          data[type]?.reduce((max, item) => Math.max(max, item.id), 0) ?? 0;
-        return maxId + 1;
+      function toggleSettingsDropdown(event) {
+        event.stopPropagation();
+        document.getElementById("settingsDropdown").classList.toggle("active");
       }
 
-      function updateChartButtons(activePeriod) {
+      document.addEventListener("click", function (e) {
+        const settingsDropdown = document.getElementById("settingsDropdown");
+        if (settingsDropdown && !settingsDropdown.contains(e.target)) {
+          settingsDropdown.classList.remove("active");
+        }
+      });
+
+      // =========================================================================================================
+      // =========================== LOGIKA HALAMAN UTAMA & CRUD =================================================
+      // =========================================================================================================
+
+      function renderProfilePage() {
+        const currentUser = getCurrentUser();
+
+        const content = `
+              <div class="card">
+                  <div class="card-header">
+                      <h2 class="card-title"><i class="fas fa-user-circle"></i> Profil Saya</h2>
+                      <button class="btn btn-primary" onclick="handleProfileUpdate(event)"><i class="fas fa-save"></i> Simpan Perubahan</button>
+                  </div>
+                  <div style="display:flex; gap:30px; align-items:flex-start;">
+                      <div style="flex-shrink:0; text-align:center;">
+                          <img 
+                              src="${currentUser.avatar}" 
+                              class="user-avatar" 
+                              style="width:120px; height:120px; border-width: 4px;" 
+                              alt="${currentUser.name} Avatar"
+                          />
+                          <p style="margin-top:10px; color:var(--text-light); font-size:0.9em;">Foto profil diambil secara acak saat daftar.</p>
+                      </div>
+                      <form id="profileForm" style="flex-grow:1;">
+                          <div class="form-group">
+                              <label for="profileName">Nama Lengkap</label>
+                              <input type="text" id="profileName" class="form-control" value="${
+                                currentUser.name
+                              }" required>
+                          </div>
+                          <div class="form-group">
+                              <label for="profileEmail">Email</label>
+                              <input type="email" id="profileEmail" class="form-control" value="${
+                                currentUser.email
+                              }" required>
+                          </div>
+                          <div class="form-group">
+                              <label for="profileRole">Peran / Spesialisasi</label>
+                              <input type="text" id="profileRole" class="form-control" value="${
+                                currentUser.role || "Kreator Digital"
+                              }" required>
+                          </div>
+                      </form>
+                  </div>
+                  <div style="margin-top: 30px; border-top: 1px solid var(--divider); padding-top: 30px;">
+                      <h3 class="card-title" style="font-size: 1.2em; margin-bottom: 20px;"><i class="fas fa-lock"></i> Ganti Password (Opsional)</h3>
+                       <form id="passwordForm">
+                          <div class="form-group">
+                              <label for="newPassword">Password Baru</label>
+                              <input type="password" id="newPassword" class="form-control" placeholder="Minimal 8 karakter">
+                          </div>
+                          <div class="form-group">
+                              <label for="confirmPassword">Konfirmasi Password Baru</label>
+                              <input type="password" id="confirmPassword" class="form-control" placeholder="Ulangi password baru">
+                          </div>
+                          <button type="button" class="btn btn-danger" onclick="handlePasswordUpdate(event)"><i class="fas fa-key"></i> Update Password</button>
+                       </form>
+                  </div>
+              </div>
+          `;
+        document.getElementById("mainContent").innerHTML = content;
         document
-          .querySelectorAll(".btn-outline[data-period]")
-          .forEach((btn) => {
-            if (btn.getAttribute("data-period") === activePeriod) {
-              btn.classList.add("active");
-            } else {
-              btn.classList.remove("active");
-            }
-          });
+          .querySelector(`.nav-item[data-page="logout"]`)
+          ?.classList.remove("active");
+        // Nonaktifkan tombol navigasi saat di halaman profil
+        document.querySelectorAll(".nav-item").forEach((item) => {
+          if (item.getAttribute("data-page") !== "profile") {
+            item.classList.remove("active");
+          }
+        });
+      }
+
+      function handleProfileUpdate(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("profileName").value.trim();
+        const email = document.getElementById("profileEmail").value.trim();
+        const role = document.getElementById("profileRole").value.trim();
+
+        if (!name || !email || !role) {
+          customAlert(
+            "Semua kolom profil harus diisi.",
+            "Validasi Gagal",
+            "fas fa-times-circle"
+          );
+          return;
+        }
+
+        let users = loadUsers();
+        let currentUser = getCurrentUser();
+
+        if (
+          users.some(
+            (u) =>
+              u.email.toLowerCase() === email.toLowerCase() &&
+              u.id !== currentUser.id
+          )
+        ) {
+          customAlert(
+            "Email ini sudah digunakan oleh pengguna lain.",
+            "Update Gagal",
+            "fas fa-times-circle"
+          );
+          return;
+        }
+
+        users = users.map((u) => {
+          if (u.id === currentUser.id) {
+            return { ...u, name, email, role };
+          }
+          return u;
+        });
+
+        saveUsers(users);
+
+        updateSidebarUser(getCurrentUser());
+        customAlert(
+          "Data profil berhasil diperbarui!",
+          "Update Berhasil",
+          "fas fa-check-circle"
+        ).then(() => {
+          renderProfilePage();
+        });
+      }
+
+      async function handlePasswordUpdate(event) {
+        event.preventDefault();
+        const newPass = document.getElementById("newPassword").value;
+        const confirmPass = document.getElementById("confirmPassword").value;
+
+        if (!newPass || !confirmPass) {
+          customAlert(
+            "Semua kolom password harus diisi.",
+            "Validasi Gagal",
+            "fas fa-times-circle"
+          );
+          return;
+        }
+
+        if (newPass.length < 8) {
+          customAlert(
+            "Password baru minimal 8 karakter.",
+            "Validasi Gagal",
+            "fas fa-times-circle"
+          );
+          return;
+        }
+
+        if (newPass !== confirmPass) {
+          customAlert(
+            "Konfirmasi password tidak cocok.",
+            "Validasi Gagal",
+            "fas fa-times-circle"
+          );
+          return;
+        }
+
+        const isConfirmed = await customConfirm(
+          "Apakah Anda yakin ingin mengganti password Anda?",
+          "Ganti Password",
+          "Ya, Ganti"
+        );
+
+        if (!isConfirmed) return;
+
+        let users = loadUsers();
+        let currentUser = getCurrentUser();
+
+        users = users.map((u) => {
+          if (u.id === currentUser.id) {
+            return { ...u, password: newPass };
+          }
+          return u;
+        });
+
+        saveUsers(users);
+
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmPassword").value = "";
+
+        customAlert(
+          "Password berhasil diubah!",
+          "Ganti Berhasil",
+          "fas fa-check-circle"
+        );
       }
 
       function renderPage(page) {
@@ -1599,7 +1904,12 @@
 
         let content = "";
         const data = loadData();
-        const currentUser = getCurrentUser(); // Ambil data user yang sedang login
+        const currentUser = getCurrentUser();
+
+        if (page === "profile") {
+          renderProfilePage();
+          return;
+        }
 
         switch (page) {
           case "dashboard":
@@ -1751,6 +2061,9 @@
                                         }</span>
                                           </td>
                                           <td>
+                                              <button class="action-btn-small action-btn-view" onclick="viewItem(${
+                                                item.id
+                                              }, 'konten')"><i class="fas fa-eye"></i> Lihat</button>
                                               <button class="action-btn-small action-btn-edit" onclick="editItem(${
                                                 item.id
                                               }, 'konten')"><i class="fas fa-edit"></i> Edit</button>
@@ -1805,30 +2118,17 @@
         }
       }
 
+      // Render tampilan item untuk list
       function renderCard(item, type, isDashboard = false) {
         const tagMap = {
           trending: "TRENDING",
           new: "BARU",
           featured: "UNGGULAN",
         };
-        const tagClass =
-          type === "konten"
-            ? item.status === "Published"
-              ? "tag-new"
-              : item.status === "Review"
-              ? "tag-featured"
-              : "tag-trending"
-            : `tag-${item.tag}`;
-        const tagText =
-          type === "konten"
-            ? item.status?.toUpperCase()
-            : item.tag
-            ? tagMap[item.tag]
-            : null;
+        const tagClass = `tag-${item.tag || "new"}`;
+        const tagText = item.tag ? tagMap[item.tag] : "BARU";
 
-        const tag = tagText
-          ? `<span class="tag ${tagClass}">${tagText}</span>`
-          : "";
+        const tag = `<span class="tag ${tagClass}">${tagText}</span>`;
         const img = item.img || "https://via.placeholder.com/300x200";
 
         let meta = `<p><i class="fas fa-user"></i> ${
@@ -1863,46 +2163,111 @@
           </div>`;
       }
 
-      function formatDate(timestamp) {
-        if (!timestamp) return "Baru saja";
-        const now = new Date();
-        const date = new Date(timestamp);
-        const diffMin = Math.floor((now - date) / 60000);
-        if (diffMin < 1) return "Baru saja";
-        if (diffMin < 60) return `${diffMin} menit lalu`;
-        const diffHour = Math.floor(diffMin / 60);
-        if (diffHour < 24) return `${diffHour} jam lalu`;
+      // LOGIKA UPLOAD GAMBAR DARI LOKAL (Dikonversi ke Base64)
+      function handleImageUpload(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById("imagePreview");
+        const fileInput = document.getElementById("fileImageBase64");
 
-        const diffDay = Math.floor(diffHour / 24);
-        if (diffDay < 7) return `${diffDay} hari lalu`;
+        if (!file) {
+          preview.src = "";
+          fileInput.value = "";
+          return;
+        }
 
-        return date.toLocaleDateString("id-ID", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        });
+        if (!file.type.startsWith("image/")) {
+          customAlert(
+            "Hanya file gambar yang diizinkan.",
+            "Upload Gagal",
+            "fas fa-times-circle"
+          );
+          event.target.value = "";
+          preview.src = "";
+          fileInput.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onloadend = function () {
+          preview.src = reader.result;
+          fileInput.value = reader.result; // Simpan Base64 string ke input tersembunyi
+        };
+        reader.readAsDataURL(file);
       }
 
+      // Fungsi untuk menampilkan Form Tambah/Edit (DIPERLENGKAP)
       function showForm(type, item = null) {
         const titles = {
-          panduan: "Panduan Baru",
-          template: "Template Baru",
-          forum: "Diskusi Baru",
-          konten: "Konten Baru",
+          panduan: "Panduan",
+          template: "Template",
+          forum: "Diskusi",
+          konten: "Konten",
         };
         const formTitle = `${item ? "Edit" : "Tambah"} ${titles[type]}`;
         let extraFields = "";
+        const currentUser = getCurrentUser();
+
+        // Ambil konten/deskripsi untuk mengisi textarea
+        const contentPlaceholder = (item?.content || item?.description || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+
+        // Field Gambar (Hanya untuk Panduan/Template/Konten)
+        let imageField = "";
+        if (type === "panduan" || type === "template" || type === "konten") {
+          imageField = `
+                <div class="form-group">
+                    <label>Gambar Thumbnail (Pilih File)</label>
+                    <input type="file" id="imageFile" accept="image/*" class="form-control" onchange="handleImageUpload(event)">
+                    <p style="font-size:0.9em; color:var(--text-light); margin-top:5px;">File ini akan disimpan di Local Storage.</p>
+                    <input type="hidden" id="fileImageBase64" value="${
+                      item?.img || ""
+                    }">
+                    <img id="imagePreview" src="${item?.img || ""}" style="${
+            item?.img ? "display:block;" : "display:none;"
+          }" alt="Preview">
+                </div>
+                ${
+                  type !== "konten"
+                    ? `<div class="form-group">
+                      <label>Tag (Opsional)</label>
+                      <select id="tag" class="form-control">
+                         <option value="">-- Pilih Tag --</option>
+                         <option value="new" ${
+                           item?.tag === "new" ? "selected" : ""
+                         }>BARU</option>
+                         <option value="trending" ${
+                           item?.tag === "trending" ? "selected" : ""
+                         }>TRENDING</option>
+                         <option value="featured" ${
+                           item?.tag === "featured" ? "selected" : ""
+                         }>UNGGULAN</option>
+                     </select>
+                 </div>`
+                    : ""
+                }
+            `;
+        }
 
         if (type === "forum")
-          extraFields = `<div class="form-group"><label>Jumlah Balasan Awal</label><input type="number" id="replies" class="form-control" value="${
-            item?.replies || 0
-          }" min="0"></div>`;
+          extraFields = `
+              <div class="form-group"><label>Konten Diskusi</label><textarea id="content" class="form-control" rows="5" required>${contentPlaceholder}</textarea></div>
+              <div class="form-group"><label>Jumlah Balasan Awal</label><input type="number" id="replies" class="form-control" value="${
+                item?.replies || 0
+              }" min="0"></div>
+          `;
         else if (type === "konten")
           extraFields = `
-              <div class="form-group"><label>Deskripsi</label><textarea id="description" class="form-control" rows="3">${
+              <div class="form-group"><label>Deskripsi Singkat (Wajib)</label><textarea id="description" class="form-control" rows="3" required>${
                 item?.description || ""
               }</textarea></div>
-              <div class="form-group"><label>Status</label>
+              <div class="form-group"><label>Isi Konten Detail (Wajib)</label><textarea id="content" class="form-control" rows="5" required>${
+                item?.content || ""
+              }</textarea></div>
+              <div class="form-group"><label>Status Konten</label>
                   <select id="status" class="form-control">
                       <option value="Draft" ${
                         item?.status === "Draft" || !item ? "selected" : ""
@@ -1914,19 +2279,19 @@
                         item?.status === "Published" ? "selected" : ""
                       }>Published</option>
                   </select>
-              </div>`;
+              </div>
+          `;
+        // panduan dan template
         else
-          extraFields = `<div class="form-group"><label>URL Gambar Thumbnail (Opsional)</label><input type="url" id="imgUrl" class="form-control" value="${
-            item?.img || ""
-          }"></div>`;
-
-        const currentUser = getCurrentUser(); // Ambil data user yang sedang login
+          extraFields = `
+              <div class="form-group"><label>Isi Konten / Deskripsi Detail (Wajib)</label><textarea id="content" class="form-control" rows="5" required>${contentPlaceholder}</textarea></div>
+          `;
 
         const formHTML = `
           <div class="card">
               <div class="card-header">
                   <h2 class="card-title"><i class="fas fa-file-alt"></i> ${formTitle}</h2>
-                  <button class="btn btn-outline" onclick="renderPage('${type}')"><i class="fas fa-arrow-left"></i> Kembali</button>
+                  <button class="btn btn-outline" onclick="renderPage('${type}')"><i class="fas fa-arrow-left"></i> Kembali ke Daftar</button>
               </div>
               <form id="crudForm" onsubmit="handleSubmit(event, '${type}', ${
           item ? item.id : "null"
@@ -1943,20 +2308,114 @@
                         item?.author || currentUser.name
                       }" required>
                   </div>
+                  ${imageField}
                   ${extraFields}
                   <div style="display:flex; gap:16px; margin-top:20px;">
                       <button type="submit" class="btn btn-primary">${
                         item ? "Perbarui" : "Simpan"
                       }</button>
-                      ${
-                        item
-                          ? `<button type="button" class="btn btn-danger" onclick="deleteItem(${item.id}, '${type}')">Hapus</button>`
-                          : ""
-                      }
                   </div>
               </form>
           </div>`;
         document.getElementById("mainContent").innerHTML = formHTML;
+
+        // Tampilkan preview jika ada gambar existing (untuk edit)
+        const preview = document.getElementById("imagePreview");
+        if (item?.img && preview) {
+          preview.style.display = "block";
+        } else if (preview) {
+          preview.style.display = "none";
+        }
+      }
+
+      // Fungsi untuk menampilkan Detail (Read - DIBUAT LEBIH DETAIL DAN UNIVERSAL)
+      function viewItem(id, type) {
+        const item = loadData()[type].find((x) => x.id === id);
+        if (!item)
+          return customAlert(
+            "Item tidak ditemukan.",
+            "Error",
+            "fas fa-times-circle"
+          );
+
+        const isKontenSaya = type === "konten";
+
+        const primaryContent =
+          item.content ||
+          item.description ||
+          "Tidak ada konten detail yang tersedia.";
+        const subDescription =
+          isKontenSaya && item.description && item.content
+            ? item.description
+            : null;
+
+        let detailHtml = `
+              <div style="display:flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                  <h2 style="color:var(--navy-800); margin: 0; font-size: 1.6em;"><i class="fas fa-file-alt" style="color:var(--teal-600); margin-right: 10px;"></i> ${
+                    item.title
+                  }</h2>
+                  <button class="action-btn" onclick="closeItemDetailModal()"><i class="fas fa-times"></i></button>
+              </div>
+              
+              <div class="content-meta-box">
+                  <span><i class="fas fa-user"></i> Penulis: <strong>${
+                    item.author
+                  }</strong></span>
+                  <span><i class="fas fa-calendar-alt"></i> Tanggal: <strong>${formatDate(
+                    item.date
+                  )}</strong></span>
+                  ${
+                    item.replies !== undefined
+                      ? `<span><i class="fas fa-comment-dots"></i> Balasan: <strong>${item.replies}</strong></span>`
+                      : ""
+                  }
+                  ${
+                    item.status
+                      ? `<span><i class="fas fa-check-circle"></i> Status: <strong>${item.status}</strong></span>`
+                      : ""
+                  }
+                  ${
+                    item.tag
+                      ? `<span><i class="fas fa-tag"></i> Tag: <strong>${item.tag.toUpperCase()}</strong></span>`
+                      : ""
+                  }
+              </div>
+
+              ${
+                item.img
+                  ? `<img src="${item.img}" alt="Thumbnail" style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">`
+                  : ""
+              }
+              
+              ${
+                subDescription
+                  ? `<div style="margin-bottom: 20px; color: var(--text); font-style: italic; border-bottom: 1px solid var(--divider); padding-bottom: 10px;">
+                      Deskripsi Singkat: "${subDescription}"
+                  </div>`
+                  : ""
+              }
+
+              <h4 style="color:var(--navy-800); margin-bottom: 10px; font-weight: 700;">Isi Konten Penuh:</h4>
+              <div class="content-body">
+                  ${primaryContent}
+              </div>
+
+              <div style="text-align: right; margin-top: 20px;">
+                  <button class="btn btn-primary" onclick="closeItemDetailModal(); editItem(${
+                    item.id
+                  }, '${type}')"><i class="fas fa-edit"></i> Edit Item</button>
+                  <button class="btn btn-danger" onclick="closeItemDetailModal(); deleteItem(${
+                    item.id
+                  }, '${type}')"><i class="fas fa-trash"></i> Hapus</button>
+              </div>
+          `;
+
+        document.getElementById("detailContent").innerHTML = detailHtml;
+        document.getElementById("itemDetailModal").classList.add("visible");
+      }
+
+      function closeItemDetailModal() {
+        document.getElementById("itemDetailModal").classList.remove("visible");
       }
 
       function handleSubmit(event, type, id = null) {
@@ -1964,71 +2423,74 @@
         const data = loadData();
         const title = document.getElementById("title").value.trim();
         const author = document.getElementById("author").value.trim();
+
+        // Ambil Base64 dari input tersembunyi
+        let imageBase64 = "";
+        if (type === "panduan" || type === "template" || type === "konten") {
+          imageBase64 = document.getElementById("fileImageBase64").value;
+        }
+
         let newItem;
 
         if (id) {
           const existingItem = data[type].find((x) => x.id === id);
           newItem = { ...existingItem, id, title, author, date: Date.now() };
 
-          if (type === "forum")
+          if (type === "forum") {
             newItem.replies =
               parseInt(document.getElementById("replies").value) || 0;
+            newItem.content = document.getElementById("content").value.trim();
+          }
           if (type === "konten") {
             newItem.description = document
               .getElementById("description")
               .value.trim();
             newItem.status = document.getElementById("status").value;
+            newItem.content = document.getElementById("content").value.trim();
+            newItem.img = imageBase64 || existingItem.img;
           }
-          if (type === "panduan" || type === "template")
-            newItem.img =
-              document.getElementById("imgUrl")?.value.trim() ||
-              existingItem.img;
+          if (type === "panduan" || type === "template") {
+            newItem.img = imageBase64 || existingItem.img;
+            newItem.tag =
+              document.getElementById("tag")?.value || existingItem.tag;
+            newItem.content =
+              document.getElementById("content")?.value.trim() ||
+              existingItem.content;
+          }
 
           data[type] = data[type].map((item) =>
             item.id === id ? newItem : item
           );
         } else {
-          const imgPool = {
-            panduan: [
-              "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=300&h=200&fit=crop",
-              "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=300&h=200&fit=crop",
-            ],
-            template: [
-              "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop",
-              "https://images.unsplash.com/photo-1582053433976-25c00369fc93?w=300&h=200&fit=crop",
-            ],
-            forum: [
-              "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=300&h=200&fit=crop",
-              "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop",
-            ],
-            konten: [
-              "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=300&h=200&fit=crop",
-            ],
-          };
-          const randomImg = imgPool[type]
-            ? imgPool[type][Math.floor(Math.random() * imgPool[type].length)]
-            : "https://via.placeholder.com/300x200";
+          // Logika Tambah Baru (menggunakan placeholder img dan tag 'new')
+          const randomUrl = "https://via.placeholder.com/300x200";
+          newItem = { id: Date.now(), title, author, date: Date.now() };
 
-          newItem = { id: generateId(type), title, author, date: Date.now() };
-
-          if (type === "forum")
+          if (type === "forum") {
             newItem.replies =
               parseInt(document.getElementById("replies").value) || 0;
+            newItem.content = document.getElementById("content").value.trim();
+            newItem.tag = "new";
+            newItem.img =
+              "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop";
+          }
 
           if (type === "konten") {
             newItem.description = document
               .getElementById("description")
               .value.trim();
             newItem.status = document.getElementById("status").value || "Draft";
+            newItem.content = document.getElementById("content").value.trim();
+            newItem.img = imageBase64 || randomUrl;
           }
 
           if (type === "panduan" || type === "template") {
-            newItem.img =
-              document.getElementById("imgUrl")?.value.trim() || randomImg;
-            newItem.tag = "new";
+            newItem.img = imageBase64 || randomUrl;
+            newItem.tag = document.getElementById("tag")?.value || "new";
+            newItem.content = document.getElementById("content")?.value.trim();
           }
 
-          data[type].push(newItem);
+          data[type].unshift(newItem);
         }
 
         saveData(data);
@@ -2046,7 +2508,6 @@
         if (item) showForm(type, item);
       }
 
-      // MODIFIED: Menggunakan customConfirm
       async function deleteItem(id, type) {
         const titles = {
           panduan: "Panduan",
@@ -2075,18 +2536,32 @@
         });
       }
 
-      function viewItem(id, type) {
-        customAlert(
-          `Anda melihat detail item ID: ${id} di ${type}. Fitur tampilan detail belum diimplementasikan.`,
-          "Lihat Detail",
-          "fas fa-eye"
-        );
+      function formatDate(timestamp) {
+        if (!timestamp) return "Baru saja";
+        const now = new Date();
+        const date = new Date(timestamp);
+        const diffMin = Math.floor((now - date) / 60000);
+        if (diffMin < 1) return "Baru saja";
+        if (diffMin < 60) return `${diffMin} menit lalu`;
+        const diffHour = Math.floor(diffMin / 60);
+        if (diffHour < 24) return `${diffHour} jam lalu`;
+
+        const diffDay = Math.floor(diffHour / 24);
+        if (diffDay < 7) return `${diffDay} hari lalu`;
+
+        return date.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
       }
+
+      // =================================== LOGIKA CHART (TETAP) ===================================
 
       let performanceChart = null;
       function initChart() {
-        const ctx = document.getElementById("performanceChart");
-        if (!ctx) return;
+        const constElement = document.getElementById("performanceChart");
+        if (!constElement) return;
 
         if (performanceChart) {
           performanceChart.destroy();
@@ -2118,7 +2593,7 @@
           ],
         };
 
-        performanceChart = new Chart(ctx.getContext("2d"), {
+        performanceChart = new Chart(constElement.getContext("2d"), {
           type: "line",
           data: dataWeekly,
           options: {
@@ -2191,84 +2666,69 @@
         updateChartButtons(period);
       }
 
-      // === Event Listeners ===
+      // === Event Listeners Inisialisasi ===
       const sidebarElement = document.querySelector(".sidebar");
       const menuToggle = document.getElementById("menuToggle");
       const sidebarBackdrop = document.getElementById("sidebarBackdrop");
       const loginForm = document.getElementById("loginForm");
-      const registerForm = document.getElementById("registerForm"); // Ambil form register
+      const registerForm = document.getElementById("registerForm");
 
-      // Fungsi untuk menutup sidebar
       function closeSidebar() {
         if (window.innerWidth <= 992) {
           sidebarElement.classList.remove("open");
         }
       }
 
-      // 1. Toggle Sidebar
-      menuToggle.addEventListener("click", () =>
-        sidebarElement.classList.toggle("open")
-      );
-
-      // 2. Close Sidebar via Backdrop
-      sidebarBackdrop.addEventListener("click", closeSidebar);
-
-      // 3. Close Sidebar setelah navigasi
-      document.querySelectorAll(".nav-item").forEach((item) => {
-        item.addEventListener("click", () => {
-          const page = item.getAttribute("data-page");
-          if (page === "logout") handleLogout();
-          else renderPage(page);
-          closeSidebar();
-        });
-      });
-
-      // Header action buttons (Mengganti alert)
-      document
-        .getElementById("btnNotification")
-        .addEventListener("click", () =>
-          customAlert(
-            "Anda memiliki 3 pemberitahuan baru.",
-            "Notifikasi Terbaru",
-            "fas fa-bell"
-          )
-        );
-      document
-        .getElementById("btnMessage")
-        .addEventListener("click", () =>
-          customAlert(
-            "Anda memiliki 1 pesan baru dari Dinda Pratama.",
-            "Pesan Baru",
-            "fas fa-envelope"
-          )
-        );
-      document
-        .getElementById("btnSettings")
-        .addEventListener("click", () =>
-          customAlert(
-            "Membuka halaman pengaturan sistem.",
-            "Pengaturan",
-            "fas fa-cog"
-          )
-        );
-      document
-        .getElementById("btnLogout")
-        .addEventListener("click", handleLogout);
-
-      // Initial render dan PENAMBAHAN EVENT LISTENER LOGIN/REGISTER
+      // Inisialisasi Event Listeners
       document.addEventListener("DOMContentLoaded", () => {
-        // MUAT USER DATA DAHULU
         loadUsers();
 
-        if (loginForm) {
-          loginForm.addEventListener("submit", handleLogin);
-        }
-
-        // TAMBAHKAN EVENT LISTENER UNTUK FORM REGISTRASI
-        if (registerForm) {
+        // Setup Form Listeners
+        if (loginForm) loginForm.addEventListener("submit", handleLogin);
+        if (registerForm)
           registerForm.addEventListener("submit", handleRegister);
-        }
 
+        // Sidebar Listeners
+        menuToggle.addEventListener("click", () =>
+          sidebarElement.classList.toggle("open")
+        );
+        sidebarBackdrop.addEventListener("click", closeSidebar);
+        document.querySelectorAll(".nav-item").forEach((item) => {
+          item.addEventListener("click", () => {
+            const page = item.getAttribute("data-page");
+            if (page === "logout") handleLogout();
+            else renderPage(page);
+            closeSidebar();
+          });
+        });
+
+        // Header Action Listeners (kini semua pakai customAlert)
+        document
+          .getElementById("btnNotification")
+          .addEventListener("click", () =>
+            customAlert(
+              "Anda memiliki 3 pemberitahuan baru.",
+              "Notifikasi Terbaru",
+              "fas fa-bell"
+            )
+          );
+        document
+          .getElementById("btnMessage")
+          .addEventListener("click", () =>
+            customAlert(
+              "Anda memiliki 1 pesan baru dari Dinda Pratama.",
+              "Pesan Baru",
+              "fas fa-envelope"
+            )
+          );
+        document
+          .getElementById("btnSettings")
+          .addEventListener("click", toggleSettingsDropdown);
+        document
+          .getElementById("btnLogout")
+          .addEventListener("click", handleLogout);
+
+        // Initial load
         const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
         if (isLoggedIn) {
           showLogin(false);
